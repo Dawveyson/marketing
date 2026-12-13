@@ -1,0 +1,1183 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>国际营销题库 · 在线练习 / 错题本 / 解析</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --ink:#141a24; --ink-2:#2b3444; --muted:#6b7688; --line:#e4e8f0;
+    --bg:#f4f6fa; --card:#ffffff; --brand:#4f46e5; --brand-2:#6366f1;
+    --ok:#0f9d58; --ok-bg:#eaf8f0; --bad:#e11d48; --bad-bg:#fff1f4;
+    --accent:#0ea5a4; --radius:16px;
+  }
+  html,body{height:100%}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.65; -webkit-font-smoothing:antialiased;
+  }
+  .hidden{display:none!important}
+
+  /* ---------- 顶栏 ---------- */
+  header{
+    position:sticky; top:0; z-index:60; background:linear-gradient(180deg,#151b28,#1b2333);
+    color:#fff; padding:10px 18px; display:flex; align-items:center; gap:12px; flex-wrap:wrap;
+    box-shadow:0 2px 16px rgba(10,16,30,.18)
+  }
+  .brand{font-weight:800; font-size:16px; letter-spacing:.2px; display:flex; align-items:center; gap:8px; white-space:nowrap}
+  .brand em{font-style:normal; color:#7dd3fc}
+  .brand .dot{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 0 4px rgba(52,211,153,.15)}
+  header .grow{flex:1}
+  .hdr-filters,.hdr-nav{display:flex; gap:10px; align-items:center}
+  .field{display:flex; align-items:center; gap:6px; background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.14); border-radius:10px; padding:4px 6px; min-width:0}
+  .field label{font-size:12px; color:#a9b6cc; padding-left:4px; white-space:nowrap}
+  select{
+    appearance:none; background:transparent; color:#fff; border:none; outline:none; font-size:13.5px;
+    font-family:inherit; padding:4px 22px 4px 6px; cursor:pointer; max-width:190px;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6'><path d='M1 1l4 4 4-4' stroke='%23a9b6cc' stroke-width='1.6' fill='none' stroke-linecap='round'/></svg>");
+    background-repeat:no-repeat; background-position:right 6px center;
+  }
+  select option{color:#141a24}
+  .btn{
+    border:none; border-radius:10px; padding:8px 14px; font-size:14px; font-family:inherit;
+    cursor:pointer; transition:.16s; background:#2a3346; color:#fff; white-space:nowrap;
+  }
+  .btn:hover{background:#354055}
+  .btn:disabled{opacity:.42; cursor:not-allowed}
+  .btn.primary{background:var(--brand); box-shadow:0 4px 14px rgba(79,70,229,.35)}
+  .btn.primary:hover{background:var(--brand-2)}
+  .btn.ok{background:var(--ok)}
+  .btn.ghost{background:transparent; border:1px solid rgba(255,255,255,.22); color:#dfe6f2}
+  .btn.ghost:hover{background:rgba(255,255,255,.09)}
+  .btn.active{background:#33415c; box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+  .badge{display:inline-block; min-width:20px; padding:0 6px; border-radius:999px; background:var(--bad);
+    color:#fff; font-size:11.5px; line-height:18px; text-align:center; font-weight:700; vertical-align:1px}
+
+  /* 翻译开关 */
+  .tgl{display:flex; align-items:center; gap:8px; cursor:pointer; user-select:none; font-size:13.5px; color:#dfe6f2}
+  .tgl input{display:none}
+  .tgl .track{width:40px; height:22px; border-radius:999px; background:#3b465c; position:relative; transition:.2s; flex:none}
+  .tgl .track::after{content:""; position:absolute; top:2px; left:2px; width:18px; height:18px; border-radius:50%;
+    background:#fff; transition:.2s}
+  .tgl input:checked + .track{background:var(--accent)}
+  .tgl input:checked + .track::after{transform:translateX(18px)}
+
+  /* ---------- 布局 ---------- */
+  main{max-width:940px; margin:0 auto; padding:20px 16px 90px}
+  .quiz-head{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:10px}
+  .progress{font-size:14px; color:var(--muted)}
+  .progress b{color:var(--ink); font-size:16px}
+  .progress .sep{opacity:.45; margin:0 6px}
+  .score-pill{background:#111827; color:#fff; border-radius:999px; padding:4px 14px; font-size:13.5px; font-weight:700}
+  .score-pill em{color:#7dd3fc; font-style:normal}
+  .score-pill b{font-weight:800}
+  .score-pill b.oknum{color:#34d399}
+  .score-pill b.badnum{color:#fb7185}
+
+  /* 题号导航 */
+  .nav-strip{display:flex; gap:6px; overflow-x:auto; padding:4px 2px 12px; scrollbar-width:thin}
+  .nav-strip::-webkit-scrollbar{height:6px}
+  .nav-strip::-webkit-scrollbar-thumb{background:#cbd3e1; border-radius:3px}
+  .nav-dot{flex:none; min-width:34px; height:32px; border-radius:9px; border:1.5px solid var(--line);
+    background:#fff; color:var(--muted); font-size:12.5px; font-weight:700; cursor:pointer;
+    font-family:inherit; transition:.14s}
+  .nav-dot:hover{border-color:#b7c0d6; color:var(--ink-2)}
+  .nav-dot.answered{background:#eef1ff; border-color:#c3c8f8; color:#4338ca}
+  .nav-dot.current{outline:2px solid var(--brand); outline-offset:1px; color:var(--ink)}
+  .nav-dot.right{background:var(--ok-bg); border-color:#9ad9b8; color:#0b7a45}
+  .nav-dot.wrong{background:var(--bad-bg); border-color:#f7a9bb; color:#b3123c}
+
+  /* 卡片 */
+  .card{background:var(--card); border-radius:var(--radius); padding:26px 28px; min-height:300px;
+    box-shadow:0 3px 20px rgba(20,26,36,.07); border:1px solid #eef1f6}
+  .tags{display:flex; gap:6px; flex-wrap:wrap; align-items:center}
+  .tag{display:inline-block; background:#eef1f8; color:#4a5573; font-size:12px; font-weight:700;
+    padding:3px 10px; border-radius:999px}
+  .tag.subject{background:#eef0ff; color:#4338ca}
+  .tag.type{background:#fdf0f5; color:#b3123c}
+  .q-title{font-size:17px; font-weight:800; margin:14px 0 4px; color:var(--ink)}
+  .stem{font-size:16px; margin:12px 0 2px; white-space:pre-wrap; word-break:break-word; color:var(--ink-2)}
+  .zh{display:none; color:#6f7a8d; font-size:14px; margin-top:6px; padding-left:10px;
+    border-left:3px solid #e6eaf3; white-space:pre-wrap; word-break:break-word}
+  body.show-zh .zh{display:block}
+
+  /* 案例题：左材料 右题目 */
+  .case-layout{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); gap:20px; align-items:start; margin-top:14px}
+  .case-material{position:sticky; top:76px; max-height:calc(100vh - 100px); overflow:auto;
+    background:#f7f9fd; border:1px solid #e6eaf3; border-radius:13px; padding:16px 18px;
+    font-size:14px; line-height:1.75; color:#3b465c; scrollbar-width:thin}
+  .case-material::-webkit-scrollbar{width:6px}
+  .case-material::-webkit-scrollbar-thumb{background:#cbd3e1; border-radius:3px}
+  .case-label{font-size:12.5px; font-weight:800; color:#4338ca; margin-bottom:8px; letter-spacing:.5px}
+  .case-text{white-space:pre-wrap; word-break:break-word}
+  .case-question{min-width:0}
+  .q-body{min-width:0}
+
+  /* 选项 */
+  .options{margin-top:16px; display:flex; flex-direction:column; gap:10px}
+  .option{display:flex; gap:12px; align-items:flex-start; padding:13px 16px; border:1.5px solid var(--line);
+    border-radius:12px; cursor:pointer; transition:.15s; background:#fff}
+  .option:hover{border-color:#c2cae0; background:#fafbff}
+  .option input{display:none}
+  .key{flex:none; width:27px; height:27px; border-radius:50%; background:#eef1f8; color:#5a6780;
+    display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:800; margin-top:1px}
+  .option .txt{flex:1; font-size:15px; word-break:break-word}
+  .option .txt .zh{margin-top:4px; font-size:13px; border:none; padding-left:0}
+  .option.sel{border-color:var(--brand); background:#f5f5ff}
+  .option.sel .key{background:var(--brand); color:#fff}
+  .option.correct{border-color:#3cb87c; background:var(--ok-bg)}
+  .option.correct .key{background:#3cb87c; color:#fff}
+  .option.wrong{border-color:#f26d8c; background:var(--bad-bg)}
+  .option.wrong .key{background:#f26d8c; color:#fff}
+  .option.locked{cursor:default}
+  .option.locked:hover{background:inherit; border-color:inherit}
+
+  /* 填空 */
+  .bank{margin:14px 0 4px; display:flex; flex-wrap:wrap; gap:7px; align-items:center;
+    background:#f7f9fd; border:1px dashed #d3daea; border-radius:12px; padding:11px 14px}
+  .bank-label{font-size:12.5px; color:var(--muted); font-weight:800; margin-right:2px}
+  .chip{background:#fff; border:1px solid #e0e5f0; border-radius:7px; padding:2px 9px; font-size:13px;
+    color:#39425c; font-family:ui-monospace,Menlo,Consolas,monospace; cursor:pointer; transition:.14s}
+  .chip:hover{border-color:var(--brand); color:var(--brand)}
+  .fill-body{margin-top:16px; font-size:15.5px; white-space:pre-wrap; word-break:break-word; line-height:2.15}
+  .blank{display:inline-block; font-family:ui-monospace,Menlo,Consolas,monospace; font-size:14px;
+    padding:2px 8px; margin:0 3px; border:none; border-bottom:2px solid #b9c3dd; background:#f7f9fd;
+    border-radius:5px 5px 0 0; color:#1e2a5a; outline:none; transition:.15s; text-align:center}
+  .blank:focus{border-bottom-color:var(--brand); background:#f5f5ff}
+  .blank.ok{border-bottom-color:#3cb87c; background:#effaf4; color:#0b7a45}
+  .blank.bad{border-bottom-color:#f26d8c; background:var(--bad-bg); color:#b3123c; text-decoration:line-through}
+  .essay-input{display:block; width:100%; min-height:150px; margin-top:16px; padding:14px 16px;
+    font-family:inherit; font-size:15px; line-height:1.8; color:var(--ink-2); resize:vertical;
+    border:1.5px solid var(--line); border-radius:12px; background:#fff; outline:none; transition:.15s}
+  .essay-input:focus{border-color:var(--brand); background:#fbfbff}
+  .essay-input:disabled{background:#f7f9fd; color:#4a5573}
+  .ans-tip{display:inline-block; font-size:12.5px; color:#0b7a45; background:var(--ok-bg);
+    border-radius:6px; padding:1px 7px; margin:0 4px; font-family:ui-monospace,Menlo,Consolas,monospace}
+
+  /* 连线 */
+  .match-wrap{margin-top:16px; display:grid; grid-template-columns:1fr 1fr; gap:12px}
+  .match-col{display:flex; flex-direction:column; gap:8px}
+  .match-col h4{font-size:12px; color:var(--muted); font-weight:800; letter-spacing:.4px; margin-bottom:2px}
+  .m-item{display:flex; gap:9px; align-items:flex-start; text-align:left; padding:10px 12px;
+    border:1.5px solid var(--line); border-radius:11px; background:#fff; cursor:pointer;
+    font-family:inherit; font-size:14px; color:var(--ink-2); transition:.15s; line-height:1.5}
+  .m-item:hover{border-color:#c2cae0; background:#fafbff}
+  .m-item .no{flex:none; width:22px; height:22px; border-radius:6px; background:#eef1f8; color:#5a6780;
+    display:flex; align-items:center; justify-content:center; font-size:11.5px; font-weight:800}
+  .m-item.picked{border-color:var(--brand); background:#f5f5ff; box-shadow:0 0 0 3px rgba(79,70,229,.12)}
+  .m-item.picked .no{background:var(--brand); color:#fff}
+  .m-item.paired .no{background:#111827; color:#fff}
+  .m-item.right-ok{border-color:#3cb87c; background:var(--ok-bg)}
+  .m-item.right-bad{border-color:#f26d8c; background:var(--bad-bg)}
+  .m-item.locked{cursor:default}
+  .m-item .lnk{font-size:11.5px; color:var(--brand); font-weight:800; margin-left:auto; white-space:nowrap}
+  .m-item .txt .zh, .m-item .zh{display:none; margin-top:3px; border:none; padding-left:0;
+    font-size:12.5px; color:#7a7f92; white-space:normal}
+  body.show-zh .m-item .zh{display:block}
+  .m-item .cnt{font-size:11px; color:#fff; background:#111827; border-radius:999px;
+    padding:0 7px; margin-left:auto; white-space:nowrap; line-height:18px}
+
+  /* 解析 */
+  .explain{margin-top:20px; border-radius:13px; padding:15px 18px; font-size:14.5px; border:1.5px solid}
+  .explain.ok{background:#f4fbf7; border-color:#bfe8d3}
+  .explain.no{background:#fff6f8; border-color:#ffc9d5}
+  .explain.skip{background:#f7f9fd; border-color:#dde3ef}
+  .explain .res{font-weight:800; font-size:15px; margin-bottom:7px}
+  .explain.ok .res{color:#0b7a45}
+  .explain.no .res{color:#b3123c}
+  .explain.skip .res{color:#4a5573}
+  .explain .ansline{color:#39425c; margin-bottom:8px; font-size:14px}
+  .explain .ansline b{color:var(--brand); font-family:ui-monospace,Menlo,Consolas,monospace}
+  .explain .exptext{color:#4a5573; line-height:1.8}
+  .explain .exptext strong{color:var(--ink-2)}
+
+  /* 底部导航 */
+  .footer-nav{display:flex; gap:10px; margin-top:18px; align-items:center; flex-wrap:wrap}
+  .footer-nav .grow{flex:1}
+  .footer-nav .right-group{display:flex; gap:10px; flex-wrap:wrap}
+
+  /* 错题本 */
+  .wrong-item{background:#fff; border-radius:13px; padding:16px 20px; margin-bottom:11px;
+    box-shadow:0 1px 10px rgba(20,26,36,.05); border:1px solid #eef1f6; display:flex; gap:14px; align-items:flex-start}
+  .wrong-item .idx{flex:none; width:30px; height:30px; border-radius:9px; background:var(--bad-bg); color:#b3123c;
+    display:flex; align-items:center; justify-content:center; font-weight:800; font-size:12.5px}
+  .wrong-item .body{flex:1; min-width:0}
+  .wrong-item .meta{font-size:12px; color:var(--muted); font-weight:700; margin-bottom:4px}
+  .wrong-item .qtext{font-size:14.5px; color:var(--ink-2); margin-bottom:6px; word-break:break-word}
+  .wrong-item .qans{font-size:13px; color:#0b7a45; background:var(--ok-bg); display:inline-block;
+    border-radius:6px; padding:1px 8px; font-family:ui-monospace,Menlo,Consolas,monospace}
+  .wrong-item .del{border:none; background:transparent; color:#b9c0d0; cursor:pointer; font-size:18px; padding:2px 6px}
+  .wrong-item .del:hover{color:var(--bad)}
+  .empty{text-align:center; padding:64px 20px; color:#8b95a8}
+  .empty .big{font-size:42px; margin-bottom:12px}
+  .toolbar{display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:14px}
+  .toolbar .title{font-size:16px; font-weight:800}
+  .toolbar .grow{flex:1}
+
+  /* toast */
+  .toast{position:fixed; left:50%; bottom:28px; transform:translate(-50%,20px); background:#111827; color:#fff;
+    padding:9px 18px; border-radius:999px; font-size:13.5px; opacity:0; pointer-events:none; transition:.25s; z-index:99}
+  .toast.show{opacity:1; transform:translate(-50%,0)}
+
+  /* 致命错误横幅 */
+  #fatalBar{background:#fef2f2; border-bottom:2px solid #f87171; color:#991b1b; font-size:13.5px;
+    padding:10px 18px; line-height:1.6}
+  #fatalBar b{font-weight:800}
+
+  /* 构建标记 */
+  .buildstamp{text-align:center; color:#a3acbd; font-size:12px; margin-top:26px}
+
+  @media(max-width:880px){
+    main{padding:12px 10px 80px}
+    .card{padding:18px 16px; border-radius:13px; min-height:0}
+    .match-wrap{grid-template-columns:1fr}
+    .case-layout{grid-template-columns:1fr}
+    .case-material{position:static; max-height:none}
+    .brand .sub{display:none}
+    header{display:grid; grid-template-columns:1fr auto; gap:8px; padding:9px 12px}
+    header .grow{display:none}
+    .brand{grid-column:1; grid-row:1; align-self:center}
+    .tgl{grid-column:2; grid-row:1; justify-self:end; font-size:12.5px; gap:6px}
+    .tgl .track{width:34px; height:19px}
+    .tgl input:checked + .track::after{transform:translateX(15px)}
+    .tgl .track::after{width:15px; height:15px}
+    .hdr-filters{grid-column:1/-1; grid-row:2; display:flex; gap:8px}
+    .hdr-filters .field{flex:1; min-width:0}
+    .hdr-filters .field label{display:none}
+    .hdr-filters select{max-width:none; width:100%; padding-left:8px}
+    .hdr-nav{grid-column:1/-1; grid-row:3; display:flex; gap:8px}
+    .hdr-nav .btn{flex:1; padding:7px 8px; font-size:13.5px}
+    .quiz-head{margin-top:2px}
+    .toast{bottom:12px}
+  }
+</style>
+</head>
+<body>
+<div id="fatalBar" class="hidden"></div>
+<noscript>
+  <div style="max-width:760px;margin:24px auto;padding:16px 20px;border:2px solid #f87171;border-radius:12px;background:#fef2f2;color:#991b1b;font-size:14px">
+    <b>题目没有显示：这个页面需要 JavaScript。</b><br>
+    请在浏览器里双击打开本文件（不要用文本编辑器或预览器打开）。如果是从某个应用的预览窗口打开的，请改为在 Chrome / Edge 中打开。
+  </div>
+</noscript>
+<header>
+  <div class="brand"><span class="dot"></span>在线<em>题库</em><span class="sub" id="brandSub"></span></div>
+  <div class="grow"></div>
+  <div class="hdr-filters">
+    <div class="field"><label>科目</label><select id="subjectSel"></select></div>
+    <div class="field"><label>章节</label><select id="sectionSel"></select></div>
+  </div>
+  <div class="hdr-nav">
+    <button class="btn ghost" id="navPractice">练习</button>
+    <button class="btn ghost" id="navWrong">错题本 <span class="badge" id="wrongBadge">0</span></button>
+    <button class="btn ghost" id="navShuffle" title="打乱题目顺序">乱序</button>
+  </div>
+  <label class="tgl"><input type="checkbox" id="zhSwitch"><span class="track"></span><span>中文翻译</span></label>
+</header>
+
+<main>
+  <!-- 练习 -->
+  <section id="practiceView">
+    <div class="quiz-head">
+      <div class="progress">第 <b id="curNo">1</b> / <span id="totalNo">0</span> 题<span class="sep">|</span><span id="curSection"></span></div>
+      <span class="score-pill hidden" id="statsPill"></span>
+    </div>
+    <div class="nav-strip" id="navStrip"></div>
+    <div class="card" id="card"></div>
+    <div class="footer-nav">
+      <button class="btn" id="btnPrev">← 上一题</button>
+      <button class="btn hidden" id="btnRedo">重做本题</button>
+      <button class="btn" id="btnClearGroup">清空本组</button>
+      <div class="grow"></div>
+      <div class="right-group">
+        <button class="btn primary" id="btnSubmitThis">提交本题</button>
+        <button class="btn" id="btnNext">下一题 →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 错题本 -->
+  <section id="wrongView" class="hidden">
+    <div class="toolbar">
+      <div class="title">错题本 · <span id="wrongTotal">0</span> 题</div>
+      <div class="grow"></div>
+      <button class="btn primary" id="btnPracticeWrong">练习错题</button>
+      <button class="btn" id="btnClearWrong">清空错题</button>
+    </div>
+    <div id="wrongList"></div>
+  </section>
+  <div class="buildstamp" id="buildStamp">单文件离线版 · 双击即用</div>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* 前置：尽早捕获脚本错误，避免"一片空白但不知道为什么" */
+(function () {
+  function bar(msg) {
+    var el = document.getElementById('fatalBar');
+    if (!el) return;
+    el.className = '';
+    el.textContent = '页面脚本出错，题目显示不出来：' + msg + '（把这句发给我就能定位）';
+  }
+  window.__showFatal = bar;
+  window.addEventListener('error', function (e) { bar((e && e.message) || '未知错误'); });
+})();
+</script>
+
+<script>
+/* ============================================================
+   0. 数据
+   ============================================================ */
+const QUESTIONS = [{"id":"tiku_1","subject":"第1章 全球营销导论","section":"选择题","type":"single","title":"","stem":"__________ is the performance of business activities designed to plan, price, promote, and direct the flow of a company's goods and services to consumers or users in more than one nation for a profit.","stemZh":"国际营销是指为盈利而策划、定价、促销并引导企业商品和服务流向多个国家消费者或用户的经营活动。","options":[{"k":"A","t":"Global management","zh":"全球管理"},{"k":"B","t":"Global business","zh":"全球商业"},{"k":"C","t":"Marketing","zh":"营销"},{"k":"D","t":"International marketing","zh":"国际营销"},{"k":"E","t":"Global marketing concept","zh":"全球营销观念"}],"answer":["D"],"bank":null,"raw":"","rawZh":"","explain":"国际营销的本质是跨越国界开展盈利性营销活动，核心是引导商品与服务流向多个国家的消费者或用户。全球管理、全球商业是宽泛概念，营销不限定跨国，全球营销观念是一种经营哲学。","material":null,"materialZh":null},{"id":"tiku_17","subject":"第1章 全球营销导论","section":"选择题","type":"single","title":"","stem":"The primary difference in the practice of marketing at the domestic versus the international level is __________.","stemZh":"国内营销与国际营销实践的主要区别在于____。","options":[{"k":"A","t":"the environment within which the marketing plans must be implemented","zh":"营销计划必须实施的环境"},{"k":"B","t":"the revenues necessary to be successful","zh":"成功所需的收入"},{"k":"C","t":"the demand charts available to the marketer","zh":"营销人员可获得的需求图表"},{"k":"D","t":"the control over the budget","zh":"预算控制权"},{"k":"E","t":"the accountability of board of directors","zh":"董事会的问责"}],"answer":["A"],"bank":null,"raw":"","rawZh":"","explain":"各国政治法律、文化、经济等不可控环境差异，是国际营销与国内营销最根本的区别——营销计划必须在不同环境中实施。","material":null,"materialZh":null},{"id":"tiku_33","subject":"第1章 全球营销导论","section":"选择题","type":"single","title":"","stem":"Consumer research, product development, communication, distribution, pricing, and service are all core __________ activities.","stemZh":"消费者调研、产品开发、传播、分销、定价和服务都是____的核心活动。","options":[{"k":"A","t":"positioning","zh":"定位"},{"k":"B","t":"marketing","zh":"营销"},{"k":"C","t":"outsourcing","zh":"外包"},{"k":"D","t":"production","zh":"生产"},{"k":"E","t":"logistics","zh":"物流"}],"answer":["B"],"bank":null,"raw":"","rawZh":"","explain":"调研、产品开发、传播、分销、定价、服务共同构成营销活动的完整链条，属于营销的核心职能。","material":null,"materialZh":null},{"id":"tiku_49","subject":"第1章 全球营销导论","section":"选择题","type":"single","title":"","stem":"The task of __________ is the most challenging and important one confronting international marketers.","stemZh":"____的任务是国际营销人员面临的最具挑战性和最重要的任务。","options":[{"k":"A","t":"care for the environment","zh":"保护环境"},{"k":"B","t":"dealing with politics","zh":"应对政治问题"},{"k":"C","t":"international standardization","zh":"国际标准化"},{"k":"D","t":"cultural adjustment","zh":"文化适应"},{"k":"E","t":"international branding","zh":"国际品牌塑造"}],"answer":["D"],"bank":null,"raw":"","rawZh":"","explain":"不同国家文化差异最大、最难把握，文化适应因此成为国际营销人员最具挑战性也最重要的任务。","material":null,"materialZh":null},{"id":"tiku_65","subject":"第1章 全球营销导论","section":"选择题","type":"single","title":"","stem":"To be globally aware, an international marketer must have all the following EXCEPT __________.","stemZh":"要具备全球意识，国际营销人员必须具备以下全部条件，除了____。","options":[{"k":"A","t":"a tolerance of cultural differences","zh":"对文化差异的包容"},{"k":"B","t":"a knowledge of cultures","zh":"文化知识"},{"k":"C","t":"a knowledge of history","zh":"历史知识"},{"k":"D","t":"a knowledge of microeconomics","zh":"微观经济学知识"},{"k":"E","t":"a knowledge of world market potential","zh":"世界市场潜力知识"}],"answer":["D"],"bank":null,"raw":"","rawZh":"","explain":"全球意识强调对文化差异的包容、文化与历史知识、对世界市场潜力的判断；微观经济学知识不是必备条件。","material":null,"materialZh":null},{"id":"tiku_81","subject":"第1章 全球营销导论","section":"选择题","type":"single","title":"","stem":"At the top of the list of political issues concerning foreign businesses is the __________.","stemZh":"跨国企业最关心的政治问题中排在首位的是____。","options":[{"k":"A","t":"ruling party of a country","zh":"一国的执政党"},{"k":"B","t":"the political history of a country","zh":"一国的政治历史"},{"k":"C","t":"the voting process of a country","zh":"一国的投票程序"},{"k":"D","t":"the court system of a country","zh":"一国的法院体系"},{"k":"E","t":"the stability or instability of prevailing government policies","zh":"现行政府政策的稳定或不稳定"}],"answer":["E"],"bank":null,"raw":"","rawZh":"","explain":"对外国企业而言，东道国现行政府政策的稳定与否直接决定经营风险，是政治问题清单的首位。","material":null,"materialZh":null},{"id":"tiku_97","subject":"第1章 全球营销导论","section":"选择题","type":"single","title":"","stem":"The former chairman of Nestlé recently told an interviewer: \"We are food and beverages. We are not running bicycle shops. Even in food, we are not in all fields. There are certain areas we do not touch. Also, we have no soft drinks because I have said we either buy Coca-Cola or we leave it alone.\" What strategic marketing principle does the chairman's comment emphasize most specifically?","stemZh":"雀巢前董事长对采访者说：“我们是食品和饮料，不是自行车店。即使在食品领域，我们也不是所有领域都做，有些领域不碰。我们没有软饮料，因为我说过要么买可口可乐，要么就不做。”这最具体地强调了哪项营销战略原则？","options":[{"k":"A","t":"customer value","zh":"顾客价值"},{"k":"B","t":"competitive advantage","zh":"竞争优势"},{"k":"C","t":"focus","zh":"聚焦"},{"k":"D","t":"myopia","zh":"短视"},{"k":"E","t":"policy of dealing only with Swiss businesses","zh":"只与瑞士企业做生意的政策"}],"answer":["C"],"bank":null,"raw":"","rawZh":"","explain":"雀巢董事长明确划定边界：只做食品饮料中的部分领域，不做软饮料。这体现聚焦（focus）战略——集中资源于优势领域。","material":null,"materialZh":null},{"id":"tiku_113","subject":"第1章 全球营销导论","section":"选择题","type":"single","title":"","stem":"Burberry's global marketing strategy of offering \"affordable luxury\" to customers in the United States, with a value proposition of being more expensive than Coach and less expensive than Prada represents a focus on __________.","stemZh":"博柏利在美国提供“轻奢”的全球营销战略——价值主张为比 Coach 贵、比 Prada 便宜——体现的是对____的关注。","options":[{"k":"A","t":"product","zh":"产品"},{"k":"B","t":"price","zh":"价格"},{"k":"C","t":"promotion","zh":"促销"},{"k":"D","t":"position","zh":"定位"},{"k":"E","t":"place","zh":"渠道"}],"answer":["B"],"bank":null,"raw":"","rawZh":"","explain":"“比 Coach 贵、比 Prada 便宜”直接描述的是价格带与价值主张，因此是价格（price）维度的聚焦。原题作答 D（定位）有误，已修正。","material":null,"materialZh":null},{"id":"tiku_129","subject":"第1章 全球营销导论","section":"选择题","type":"single","title":"","stem":"When a country like China is experiencing rapid economic growth, policymakers are likely to？","stemZh":"当中国这样的国家经历快速经济增长时，政策制定者可能会____。","options":[{"k":"A","t":"look more favorably on outsiders.","zh":"对外来者更友好"},{"k":"B","t":"look less favorably on outsiders.","zh":"对外来者不那么友好"},{"k":"C","t":"experience more resistance toward outsiders.","zh":"对外来者产生更多抵触"},{"k":"D","t":"feel threatened by outsiders.","zh":"感到受外来者威胁"},{"k":"E","t":"none of the above","zh":"以上都不是"}],"answer":["A"],"bank":null,"raw":"","rawZh":"","explain":"经济快速增长的国家政策制定者通常更开放、对外来投资与贸易更友好。","material":null,"materialZh":null},{"id":"tiku_146","subject":"第1章 全球营销导论","section":"判断题","type":"tf","title":"","stem":"Multinational companies pursuing strategies of product adaptation run the risk of failing to be successful against global competitors that have recognized opportunities to serve global customers.","stemZh":"追求产品适应战略的跨国公司，有可能在与那些已意识到服务全球客户机会的全球竞争者较量中失败。","options":[{"k":"True","t":"True","zh":"正确"},{"k":"False","t":"False","zh":"错误"}],"answer":["True"],"bank":null,"raw":"","rawZh":"","explain":"若竞争者已识别全球客户机会并采用标准化全球产品，产品适应战略的企业可能因成本和速度劣势而失败。","material":null,"materialZh":null},{"id":"tiku_156","subject":"第1章 全球营销导论","section":"判断题","type":"tf","title":"","stem":"Nike dropped its well-known tag line \"Just do it\" in advertising women's clothing in Europe and replaced it with slogan \"Here I am\" since college-age women in Europe are not as competitive about sports as men are.","stemZh":"耐克在欧洲女装广告中弃用著名的“Just do it”口号，改用“Here I am”，因为欧洲大学年龄女性对体育的竞争意识不如男性。","options":[{"k":"True","t":"True","zh":"正确"},{"k":"False","t":"False","zh":"错误"}],"answer":["True"],"bank":null,"raw":"","rawZh":"","explain":"耐克根据欧洲年轻女性体育竞争意识较弱的特点调整广告诉求，正是本地化适应的体现。","material":null,"materialZh":null},{"id":"tiku_166","subject":"第1章 全球营销导论","section":"判断题","type":"tf","title":"","stem":"Globalization is presenting significant marketing opportunities to sports organizations such as the National Basketball Association and the National Football League.","stemZh":"全球化给 NBA、NFL 等体育组织带来了重大营销机会。","options":[{"k":"True","t":"True","zh":"正确"},{"k":"False","t":"False","zh":"错误"}],"answer":["True"],"bank":null,"raw":"","rawZh":"","explain":"NBA、NFL 等体育组织通过全球化扩大转播、赞助和商品销售，获得显著营销机会。","material":null,"materialZh":null},{"id":"tiku_176","subject":"第1章 全球营销导论","section":"判断题","type":"tf","title":"","stem":"An industry is considered to be global to the extent that its industry position in one country is dependent upon the industry position in other countries.","stemZh":"一个行业被视为全球行业的程度，取决于其在一国的行业地位依赖于其他国家行业地位的程度。","options":[{"k":"True","t":"True","zh":"正确"},{"k":"False","t":"False","zh":"错误"}],"answer":["False"],"bank":null,"raw":"","rawZh":"","explain":"本题库标准答案为错误（False）。辨析要点：教材常以“公司在其他国家的地位受其在本国地位影响”描述全球公司；行业全球化需结合竞争、市场、技术等多维判断，不能仅凭这一表述认定。","material":null,"materialZh":null},{"id":"tiku_186","subject":"第1章 全球营销导论","section":"判断题","type":"tf","title":"","stem":"A critical reason why companies need to take global marketing seriously is survival.","stemZh":"企业需要重视全球营销的一个关键原因是生存。","options":[{"k":"True","t":"True","zh":"正确"},{"k":"False","t":"False","zh":"错误"}],"answer":["True"],"bank":null,"raw":"","rawZh":"","explain":"全球营销关系到企业的生存与发展：国内市场饱和、竞争加剧时，全球化是寻找增长空间和企业延续的关键。","material":null,"materialZh":null},{"id":"tiku_196","subject":"第1章 全球营销导论","section":"判断题","type":"tf","title":"","stem":"A fundamental difference between regular marketing and global marketing is the scope of activities.","stemZh":"常规营销与全球营销的根本区别在于活动范围。","options":[{"k":"True","t":"True","zh":"正确"},{"k":"False","t":"False","zh":"错误"}],"answer":["True"],"bank":null,"raw":"","rawZh":"","explain":"常规营销与全球营销的根本差异在于活动范围——后者跨越国界，面临更复杂的环境与协调问题。","material":null,"materialZh":null},{"id":"tiku_206","subject":"第1章 全球营销导论","section":"判断题","type":"tf","title":"","stem":"The 4Cs concept adopts the buyer's view of the market.","stemZh":"4C 理论采用买方的市场视角。","options":[{"k":"True","t":"True","zh":"正确"},{"k":"False","t":"False","zh":"错误"}],"answer":["True"],"bank":null,"raw":"","rawZh":"","explain":"4C（顾客需求、成本、便利、沟通）从买方视角重新表述了 4P，强调以顾客为中心。","material":null,"materialZh":null},{"id":"tiku_217","subject":"第1章 全球营销导论","section":"简答题","type":"essay","title":"","stem":"Marketing mix is the mixture of controllable marketing variables that the firm uses to influence and pursue the sought level of sales in the target market. It is the tools use to influence or persuade the wants, needs, and demands of the customer for PSI (product, service, or information). A common marketing mix is the 4P's model (product, price, place, and promotion), and the 4C's model (consumer, cost, communication and convenience) is a modification of the 4P's model. The question is: how 4P's and 4C's of marketing mix fit?","stemZh":"营销组合是企业为影响并追求目标市场期望销量所使用的可控营销变量的组合，是影响或说服顾客对产品、服务或信息（PSI）的欲望、需求的工具。常见的是 4P（产品、价格、渠道、促销），4C（顾客、成本、沟通、便利）是对 4P 的修正。问题：4P 与 4C 如何匹配？","options":[],"answer":[],"bank":null,"raw":"","rawZh":"","explain":"4P 是卖方视角：产品、价格、渠道、促销；4C 是买方视角：顾客需求与欲望、顾客成本、购买便利、沟通。对应关系为：产品→顾客需求，价格→顾客成本，渠道→便利，促销→沟通。两者互为补充，而非相互替代。","material":null,"materialZh":null},{"id":"tiku_221","subject":"第1章 全球营销导论","section":"简答题","type":"essay","title":"","stem":"To be an effective international marketer, why is it necessary to adjust to the changing environment?","stemZh":"要成为有效的国际营销人员，为什么必须适应不断变化的环境？","options":[],"answer":[],"bank":null,"raw":"","rawZh":"","explain":"各国在文化、政治法律、经济、技术、基础设施与竞争状况上差异巨大且不断变化；消费者需求和购买行为随之不同，企业必须调整营销组合以降低风险、获得当地认可。","material":null,"materialZh":null},{"id":"tiku_225","subject":"第1章 全球营销导论","section":"简答题","type":"essay","title":"","stem":"What is \"international marketing\" and how does it differ from \"domestic marketing\"? Giving examples of at least one major corporation that explains these differences.","stemZh":"什么是“国际营销”？它与“国内营销”有何不同？请至少举一家大公司的例子说明这些差异。","options":[],"answer":[],"bank":null,"raw":"","rawZh":"","explain":"国际营销是跨越国界、为盈利而规划与实施的营销活动；国内营销限于本国市场。区别在于环境差异、文化适应、贸易壁垒、汇率与渠道定价的复杂度。例：传音在非洲开发长待机、双卡双待手机并采用本地化广告，而国内手机市场更强调性能与品牌。","material":null,"materialZh":null},{"id":"tiku_240","subject":"第1章 全球营销导论","section":"案例分析 1","type":"multi","title":"","stem":"Before the establishment of TRANSSION, what domestic factors influence the marketing strategy of Chinese mobile phone brands to go abroad? (Choose more than one answer)","stemZh":"传音成立前，哪些国内因素影响中国手机品牌的营销策略？（多选）","options":[{"k":"A","t":"national policy","zh":"国家政策"},{"k":"B","t":"fierce competition in the domestic market","zh":"国内市场竞争激烈"},{"k":"C","t":"innovation of mobile phone technology","zh":"手机技术创新"},{"k":"D","t":"mobile phone technology leading the world","zh":"手机技术全球领先"},{"k":"E","t":"strong production capacity in the mobile phone manufacturing industry","zh":"手机制造业产能强"}],"answer":["B","C","E"],"bank":null,"raw":"","rawZh":"","explain":"传音成立的背景是国内手机制造产能强、技术创新活跃且市场竞争激烈（国产份额一度从 5% 升至 56%），迫使企业寻找海外空间；国家政策与技术全球领先并非案例所述主因。","material":"The Shenzhen-based company named TRANSSION Holdings is one of China's biggest smartphone makers, yet it has never sold a handset in China. Before TRANSSION is founded, China's mobile phone manufacturing capacity is strong and competition in the Chinese mobile phone market is fierce. From the year 2000 to 2003, the market share of domestic mobile phones increases from 5% to 56%. However, since the year 2004, consumers have turn to buy foreign brands such as Nokia because of the quality problems of a large number of domestic mobile phones. Many domestic mobile phone brands have closed down or withdrawn from China's top market. Since 2006, as the technical threshold for mobile phone production has been greatly lowered, more domestic mobile phone brands have joined the competition. In the face of fierce competition in the domestic mobile phone market, many mobile phone brands have turned to overseas. TRANSSION is founded in this year.\nSince its inception, TRANSSION has set its sights on emerging markets. After market research and testing, in 2008, TRANSSION defines the development strategy of comprehensively focusing on the African market. Based on the characteristics of the African market, TRANSSION launches multi-series mobile phones according to the needs of African customers. In the absence of a mature advertising market in Africa, a down-to-earth advertising approach is adopted. In the face of the different laws and regulations of more than 50 African countries, TRANSSION fully respects and strictly observes the laws and regulations. They bring good products to local consumers and solve local employment problems at the same time, which are welcomed by governments of all countries.\nMore than a decade, based on the insight into Africa's market demand, TRANSSION develops products to meet the needs of the local market, sets up the differentiated multi-brand marketing strategy and masters the marketing channel system combining horizontal and vertical channels, constructs the flexible supply chain system to adapt to Africa markets, opens service outlets with mass coverage, etc.. According to the statistics of IDC, in 2017, the three brands of mobile phones of TRANSSION, namely itel (selling for 10-100 dollars), TECNO (selling for 15-400 dollars) and Infinix (selling for 80-300 dollars), ranks first in Africa in terms of total market share, surpassing Samsung, Apple and other brands.","materialZh":"深圳的传音控股是中国最大的手机制造商之一，却从未在中国销售过一部手机。传音成立之前，中国手机制造能力强，国内市场竞争激烈。2000—2003 年，国产手机市场份额从 5% 升至 56%；但 2004 年后，由于大量国产手机质量问题，消费者转向诺基亚等外资品牌，许多国产品牌倒闭或退出主流市场。2006 年起手机生产门槛大幅降低，更多国产品牌加入竞争。面对国内激烈竞争，许多品牌转向海外，传音也在这一年成立。\n传音自成立起就瞄准新兴市场。经过调研与测试，2008 年确定全面聚焦非洲的发展战略。根据非洲市场特点，按当地客户需求推出多系列手机；非洲广告市场不成熟，便采用接地气的推广方式。面对 50 多个非洲国家不同的法律法规，传音充分尊重并严格遵守，为好产品进入当地、解决当地就业作出贡献，受到各国政府欢迎。\n十多年来，传音基于对非洲市场需求的洞察，开发适配本地的产品，建立差异化多品牌战略，掌握纵横结合的渠道体系，构建灵活供应链并开设覆盖广泛的服务网点。据 IDC 统计，2017 年传音旗下 itel（10—100 美元）、TECNO（15—400 美元）、Infinix（80—300 美元）三大品牌在非洲总市场份额跃居第一，超过三星、苹果等品牌。"},{"id":"tiku_256","subject":"第1章 全球营销导论","section":"案例分析 1","type":"multi","title":"","stem":"What are the aspects of localized operation of TRANSSION for the African market? (Choose more than one answer)","stemZh":"传音针对非洲市场的本地化经营体现在哪些方面？（多选）","options":[{"k":"A","t":"market demand","zh":"市场需求"},{"k":"B","t":"main production bases","zh":"主要生产基地"},{"k":"C","t":"laws and regulations","zh":"法律法规"},{"k":"D","t":"sales channels","zh":"销售渠道"},{"k":"E","t":"advertising methods","zh":"广告方式"}],"answer":["A","C","D","E"],"bank":null,"raw":"","rawZh":"","explain":"案例中传音根据非洲市场需求开发多系列手机、严格遵守当地 50 多国法律法规、建立纵横结合的渠道并采用接地气广告；主要生产基地不是其本地化经营的重点。","material":"The Shenzhen-based company named TRANSSION Holdings is one of China's biggest smartphone makers, yet it has never sold a handset in China. Before TRANSSION is founded, China's mobile phone manufacturing capacity is strong and competition in the Chinese mobile phone market is fierce. From the year 2000 to 2003, the market share of domestic mobile phones increases from 5% to 56%. However, since the year 2004, consumers have turn to buy foreign brands such as Nokia because of the quality problems of a large number of domestic mobile phones. Many domestic mobile phone brands have closed down or withdrawn from China's top market. Since 2006, as the technical threshold for mobile phone production has been greatly lowered, more domestic mobile phone brands have joined the competition. In the face of fierce competition in the domestic mobile phone market, many mobile phone brands have turned to overseas. TRANSSION is founded in this year.\nSince its inception, TRANSSION has set its sights on emerging markets. After market research and testing, in 2008, TRANSSION defines the development strategy of comprehensively focusing on the African market. Based on the characteristics of the African market, TRANSSION launches multi-series mobile phones according to the needs of African customers. In the absence of a mature advertising market in Africa, a down-to-earth advertising approach is adopted. In the face of the different laws and regulations of more than 50 African countries, TRANSSION fully respects and strictly observes the laws and regulations. They bring good products to local consumers and solve local employment problems at the same time, which are welcomed by governments of all countries.\nMore than a decade, based on the insight into Africa's market demand, TRANSSION develops products to meet the needs of the local market, sets up the differentiated multi-brand marketing strategy and masters the marketing channel system combining horizontal and vertical channels, constructs the flexible supply chain system to adapt to Africa markets, opens service outlets with mass coverage, etc.. According to the statistics of IDC, in 2017, the three brands of mobile phones of TRANSSION, namely itel (selling for 10-100 dollars), TECNO (selling for 15-400 dollars) and Infinix (selling for 80-300 dollars), ranks first in Africa in terms of total market share, surpassing Samsung, Apple and other brands.","materialZh":"深圳的传音控股是中国最大的手机制造商之一，却从未在中国销售过一部手机。传音成立之前，中国手机制造能力强，国内市场竞争激烈。2000—2003 年，国产手机市场份额从 5% 升至 56%；但 2004 年后，由于大量国产手机质量问题，消费者转向诺基亚等外资品牌，许多国产品牌倒闭或退出主流市场。2006 年起手机生产门槛大幅降低，更多国产品牌加入竞争。面对国内激烈竞争，许多品牌转向海外，传音也在这一年成立。\n传音自成立起就瞄准新兴市场。经过调研与测试，2008 年确定全面聚焦非洲的发展战略。根据非洲市场特点，按当地客户需求推出多系列手机；非洲广告市场不成熟，便采用接地气的推广方式。面对 50 多个非洲国家不同的法律法规，传音充分尊重并严格遵守，为好产品进入当地、解决当地就业作出贡献，受到各国政府欢迎。\n十多年来，传音基于对非洲市场需求的洞察，开发适配本地的产品，建立差异化多品牌战略，掌握纵横结合的渠道体系，构建灵活供应链并开设覆盖广泛的服务网点。据 IDC 统计，2017 年传音旗下 itel（10—100 美元）、TECNO（15—400 美元）、Infinix（80—300 美元）三大品牌在非洲总市场份额跃居第一，超过三星、苹果等品牌。"},{"id":"tiku_272","subject":"第1章 全球营销导论","section":"案例分析 1","type":"multi","title":"","stem":"For the African market, what aspects are included in the marketing strategy adopted by TRANSSION? (Choose more than one answer)","stemZh":"传音在非洲采取的营销策略包括哪些方面？（多选）","options":[{"k":"A","t":"extensive after-sales service","zh":"广泛的售后服务"},{"k":"B","t":"the same price positioning","zh":"相同的价格定位"},{"k":"C","t":"multi-level marketing channels","zh":"多层次营销渠道"},{"k":"D","t":"products adapted to market demand","zh":"适应市场需求的产品"},{"k":"E","t":"differentiated brand strategy","zh":"差异化品牌战略"}],"answer":["A","C","D","E"],"bank":null,"raw":"","rawZh":"","explain":"传音的营销策略包括广泛服务网点、多层次渠道、适配本地需求的产品与差异化多品牌；并没有采用“相同的价格定位”，itel、TECNO、Infinix 的价格带各不相同。","material":"The Shenzhen-based company named TRANSSION Holdings is one of China's biggest smartphone makers, yet it has never sold a handset in China. Before TRANSSION is founded, China's mobile phone manufacturing capacity is strong and competition in the Chinese mobile phone market is fierce. From the year 2000 to 2003, the market share of domestic mobile phones increases from 5% to 56%. However, since the year 2004, consumers have turn to buy foreign brands such as Nokia because of the quality problems of a large number of domestic mobile phones. Many domestic mobile phone brands have closed down or withdrawn from China's top market. Since 2006, as the technical threshold for mobile phone production has been greatly lowered, more domestic mobile phone brands have joined the competition. In the face of fierce competition in the domestic mobile phone market, many mobile phone brands have turned to overseas. TRANSSION is founded in this year.\nSince its inception, TRANSSION has set its sights on emerging markets. After market research and testing, in 2008, TRANSSION defines the development strategy of comprehensively focusing on the African market. Based on the characteristics of the African market, TRANSSION launches multi-series mobile phones according to the needs of African customers. In the absence of a mature advertising market in Africa, a down-to-earth advertising approach is adopted. In the face of the different laws and regulations of more than 50 African countries, TRANSSION fully respects and strictly observes the laws and regulations. They bring good products to local consumers and solve local employment problems at the same time, which are welcomed by governments of all countries.\nMore than a decade, based on the insight into Africa's market demand, TRANSSION develops products to meet the needs of the local market, sets up the differentiated multi-brand marketing strategy and masters the marketing channel system combining horizontal and vertical channels, constructs the flexible supply chain system to adapt to Africa markets, opens service outlets with mass coverage, etc.. According to the statistics of IDC, in 2017, the three brands of mobile phones of TRANSSION, namely itel (selling for 10-100 dollars), TECNO (selling for 15-400 dollars) and Infinix (selling for 80-300 dollars), ranks first in Africa in terms of total market share, surpassing Samsung, Apple and other brands.","materialZh":"深圳的传音控股是中国最大的手机制造商之一，却从未在中国销售过一部手机。传音成立之前，中国手机制造能力强，国内市场竞争激烈。2000—2003 年，国产手机市场份额从 5% 升至 56%；但 2004 年后，由于大量国产手机质量问题，消费者转向诺基亚等外资品牌，许多国产品牌倒闭或退出主流市场。2006 年起手机生产门槛大幅降低，更多国产品牌加入竞争。面对国内激烈竞争，许多品牌转向海外，传音也在这一年成立。\n传音自成立起就瞄准新兴市场。经过调研与测试，2008 年确定全面聚焦非洲的发展战略。根据非洲市场特点，按当地客户需求推出多系列手机；非洲广告市场不成熟，便采用接地气的推广方式。面对 50 多个非洲国家不同的法律法规，传音充分尊重并严格遵守，为好产品进入当地、解决当地就业作出贡献，受到各国政府欢迎。\n十多年来，传音基于对非洲市场需求的洞察，开发适配本地的产品，建立差异化多品牌战略，掌握纵横结合的渠道体系，构建灵活供应链并开设覆盖广泛的服务网点。据 IDC 统计，2017 年传音旗下 itel（10—100 美元）、TECNO（15—400 美元）、Infinix（80—300 美元）三大品牌在非洲总市场份额跃居第一，超过三星、苹果等品牌。"},{"id":"tiku_288","subject":"第1章 全球营销导论","section":"案例分析 1","type":"essay","title":"","stem":"Please briefly describe how TRANSSION starts and develops in Africa.","stemZh":"请简述传音如何在非洲起步并发展。","options":[],"answer":[],"bank":null,"raw":"","rawZh":"","explain":"传音因国内竞争激烈、资源有限而转向新兴市场，2008 年全面聚焦非洲；通过调研洞察需求，推出长待机、双卡双待、多语言等适配产品，遵守当地法规、建渠道与广泛服务网点，形成差异化多品牌，最终位居非洲市场份额第一。","material":"The Shenzhen-based company named TRANSSION Holdings is one of China's biggest smartphone makers, yet it has never sold a handset in China. Before TRANSSION is founded, China's mobile phone manufacturing capacity is strong and competition in the Chinese mobile phone market is fierce. From the year 2000 to 2003, the market share of domestic mobile phones increases from 5% to 56%. However, since the year 2004, consumers have turn to buy foreign brands such as Nokia because of the quality problems of a large number of domestic mobile phones. Many domestic mobile phone brands have closed down or withdrawn from China's top market. Since 2006, as the technical threshold for mobile phone production has been greatly lowered, more domestic mobile phone brands have joined the competition. In the face of fierce competition in the domestic mobile phone market, many mobile phone brands have turned to overseas. TRANSSION is founded in this year.\nSince its inception, TRANSSION has set its sights on emerging markets. After market research and testing, in 2008, TRANSSION defines the development strategy of comprehensively focusing on the African market. Based on the characteristics of the African market, TRANSSION launches multi-series mobile phones according to the needs of African customers. In the absence of a mature advertising market in Africa, a down-to-earth advertising approach is adopted. In the face of the different laws and regulations of more than 50 African countries, TRANSSION fully respects and strictly observes the laws and regulations. They bring good products to local consumers and solve local employment problems at the same time, which are welcomed by governments of all countries.\nMore than a decade, based on the insight into Africa's market demand, TRANSSION develops products to meet the needs of the local market, sets up the differentiated multi-brand marketing strategy and masters the marketing channel system combining horizontal and vertical channels, constructs the flexible supply chain system to adapt to Africa markets, opens service outlets with mass coverage, etc.. According to the statistics of IDC, in 2017, the three brands of mobile phones of TRANSSION, namely itel (selling for 10-100 dollars), TECNO (selling for 15-400 dollars) and Infinix (selling for 80-300 dollars), ranks first in Africa in terms of total market share, surpassing Samsung, Apple and other brands.","materialZh":"深圳的传音控股是中国最大的手机制造商之一，却从未在中国销售过一部手机。传音成立之前，中国手机制造能力强，国内市场竞争激烈。2000—2003 年，国产手机市场份额从 5% 升至 56%；但 2004 年后，由于大量国产手机质量问题，消费者转向诺基亚等外资品牌，许多国产品牌倒闭或退出主流市场。2006 年起手机生产门槛大幅降低，更多国产品牌加入竞争。面对国内激烈竞争，许多品牌转向海外，传音也在这一年成立。\n传音自成立起就瞄准新兴市场。经过调研与测试，2008 年确定全面聚焦非洲的发展战略。根据非洲市场特点，按当地客户需求推出多系列手机；非洲广告市场不成熟，便采用接地气的推广方式。面对 50 多个非洲国家不同的法律法规，传音充分尊重并严格遵守，为好产品进入当地、解决当地就业作出贡献，受到各国政府欢迎。\n十多年来，传音基于对非洲市场需求的洞察，开发适配本地的产品，建立差异化多品牌战略，掌握纵横结合的渠道体系，构建灵活供应链并开设覆盖广泛的服务网点。据 IDC 统计，2017 年传音旗下 itel（10—100 美元）、TECNO（15—400 美元）、Infinix（80—300 美元）三大品牌在非洲总市场份额跃居第一，超过三星、苹果等品牌。"},{"id":"tiku_294","subject":"第2章 购买行为与市场细分","section":"选择题","type":"single","title":"","stem":"In the model of buyer behavior, which of the following is NOT a major type of force or event in the buyer's environment?","stemZh":"在购买者行为模型中，以下哪项不属于购买者环境中的主要力量或事件类型？","options":[{"k":"A","t":"economic","zh":"经济"},{"k":"B","t":"technological","zh":"技术"},{"k":"C","t":"social","zh":"社会"},{"k":"D","t":"political","zh":"政治"},{"k":"E","t":"cultural","zh":"文化"}],"answer":["D"],"bank":null,"raw":"","rawZh":"","explain":"购买者环境主要由经济、技术、社会、文化等直接力量构成；本题库标准答案为政治（D），因为政治法律因素通常归入宏观环境，而非购买者环境的四类主要力量。","material":null,"materialZh":null},{"id":"tiku_310","subject":"第2章 购买行为与市场细分","section":"选择题","type":"single","title":"","stem":"The decision process by which business buyers determine which products and services their organizations need to purchase and then find, evaluate, and choose among alternative suppliers and brands is known as __________.","stemZh":"企业购买者确定组织所需产品和服务，然后在可选供应商和品牌中寻找、评估并选择的过程称为____。","options":[{"k":"A","t":"situational analysis","zh":"情境分析"},{"k":"B","t":"business buying process","zh":"企业购买过程"},{"k":"C","t":"business diversification","zh":"企业多元化"},{"k":"D","t":"business process automation","zh":"业务流程自动化"},{"k":"E","t":"lateral expansion","zh":"横向扩张"}],"answer":["B"],"bank":null,"raw":"","rawZh":"","explain":"企业购买者先确定组织所需产品和服务，再在供应商与品牌中寻找、评估并选择，这一过程即企业购买过程（business buying process）。","material":null,"materialZh":null},{"id":"tiku_326","subject":"第2章 购买行为与市场细分","section":"选择题","type":"single","title":"","stem":"Business buyer behavior refers to the __________.","stemZh":"组织购买者行为是指____。","options":[{"k":"A","t":"buying behavior of consumers who buy goods and services for personal consumption","zh":"个人购买消费品和服务的购买行为"},{"k":"B","t":"buying behavior of the organizations that buy goods and services for use in the production of other products and services that are sold, rented, or supplied to others","zh":"为生产其他出售/出租/供应产品与服务而购买商品和服务的组织的购买行为"},{"k":"C","t":"buying behavior of consumers who rely on small retailers for the regular supply of provisions","zh":"依赖小零售商定期购买日用品的消费者行为"},{"k":"D","t":"decision process by which business buyers determine which products and services their organizations need to purchase","zh":"企业购买者确定组织所需产品和服务的过程"},{"k":"E","t":"strong affinity of businesses for value-for-money deals","zh":"企业对高性价比交易的强烈偏好"}],"answer":["B"],"bank":null,"raw":"","rawZh":"","explain":"组织购买者行为指企业等组织为生产其他出售、出租或供应的产品与服务而采购商品和服务的行为，与个人消费购买不同。","material":null,"materialZh":null},{"id":"tiku_342","subject":"第2章 购买行为与市场细分","section":"选择题","type":"single","title":"","stem":"__________ involves dividing a market into smaller segments of buyers with distinct needs, characteristics, or behaviors that might require separate marketing strategies or mixes.","stemZh":"____是指将市场划分为具有不同需求、特征或行为、可能需要不同营销策略或组合的较小买方群体。","options":[{"k":"A","t":"Mass customization","zh":"大规模定制"},{"k":"B","t":"Market targeting","zh":"目标市场选择"},{"k":"C","t":"Market segmentation","zh":"市场细分"},{"k":"D","t":"Differentiation","zh":"差异化"},{"k":"E","t":"Positioning","zh":"定位"}],"answer":["C"],"bank":null,"raw":"","rawZh":"","explain":"把市场按需求、特征或行为划分为不同买方群体，以便分别制定营销策略，正是市场细分的定义。","material":null,"materialZh":null},{"id":"tiku_358","subject":"第2章 购买行为与市场细分","section":"选择题","type":"single","title":"","stem":"__________ calls for dividing the market into regions, states, counties, cities, or even neighborhoods.","stemZh":"____要求将市场划分为地区、州、县、城市甚至社区。","options":[{"k":"A","t":"Benefit segmentation","zh":"利益细分"},{"k":"B","t":"Geographic segmentation","zh":"地理细分"},{"k":"C","t":"Demographic segmentation","zh":"人口细分"},{"k":"D","t":"Psychographic segmentation","zh":"心理细分"},{"k":"E","t":"Occasion segmentation","zh":"场合细分"}],"answer":["B"],"bank":null,"raw":"","rawZh":"","explain":"按地区、州、县、城市或社区划分市场属于地理细分，是最常用的细分变量之一。","material":null,"materialZh":null},{"id":"tiku_374","subject":"第2章 购买行为与市场细分","section":"选择题","type":"single","title":"","stem":"Gilron Holidays runs a premium membership club that caters to customers whose annual salary exceeds $100,000. Members of this club are offered seasonal discounts on select luxury hotels in select cities worldwide. Gilron Holidays most likely follows a(n) __________  segmentation approach.","stemZh":"Gilron Holidays 经营高端会员俱乐部，面向年薪超过 10 万美元的客户，为其提供全球特定城市豪华酒店的季节性折扣。Gilron 最可能采用____细分方式。","options":[{"k":"A","t":"gender","zh":"性别"},{"k":"B","t":"income","zh":"收入"},{"k":"C","t":"occasion","zh":"场合"},{"k":"D","t":"benefit","zh":"利益"},{"k":"E","t":"geographic","zh":"地理"}],"answer":["B"],"bank":null,"raw":"","rawZh":"","explain":"年薪超过 10 万美元是收入变量，俱乐部按收入水平锁定高端客户，属于收入细分。","material":null,"materialZh":null},{"id":"tiku_390","subject":"第2章 购买行为与市场细分","section":"选择题","type":"single","title":"","stem":"Marketers who use __________ often segment their markets by consumer lifestyles and base their marketing strategies on lifestyle appeals.","stemZh":"使用____的营销人员常按消费者生活方式细分市场，并基于生活方式诉求制定营销策略。","options":[{"k":"A","t":"demographic segmentation","zh":"人口细分"},{"k":"B","t":"geographic segmentation","zh":"地理细分"},{"k":"C","t":"benefit segmentation","zh":"利益细分"},{"k":"D","t":"psychographic segmentation","zh":"心理细分"},{"k":"E","t":"occasion segmentation","zh":"场合细分"}],"answer":["D"],"bank":null,"raw":"","rawZh":"","explain":"按消费者生活方式划分市场并据此设计诉求，是心理细分（psychographic segmentation）的典型做法。","material":null,"materialZh":null},{"id":"tiku_406","subject":"第2章 购买行为与市场细分","section":"选择题","type":"single","title":"","stem":"Individuals and households that buy or acquire goods and services for personal consumption make up the __________.","stemZh":"为个人消费购买或获得商品和服务的个人与家庭构成____。","options":[{"k":"A","t":"consumer market","zh":"消费者市场"},{"k":"B","t":"market offering","zh":"市场供给"},{"k":"C","t":"market mix","zh":"市场组合"},{"k":"D","t":"subculture","zh":"亚文化"},{"k":"E","t":"social class","zh":"社会阶层"}],"answer":["A"],"bank":null,"raw":"","rawZh":"","explain":"为个人消费而购买商品与服务的个人和家庭构成消费者市场，是企业分析终端需求的基本单位。","material":null,"materialZh":null},{"id":"tiku_422","subject":"第2章 购买行为与市场细分","section":"选择题","type":"single","title":"","stem":"Double Drill Inc. segments its foreign markets by per capita income. This firm segments the international markets based on __________.","stemZh":"Double Drill 公司按人均收入细分海外市场，即基于____细分国际市场。","options":[{"k":"A","t":"political factors","zh":"政治因素"},{"k":"B","t":"legal factors","zh":"法律因素"},{"k":"C","t":"geographic location","zh":"地理位置"},{"k":"D","t":"economic factors","zh":"经济因素"},{"k":"E","t":"cultural factors","zh":"文化因素"}],"answer":["D"],"bank":null,"raw":"","rawZh":"","explain":"人均收入属于经济变量，因此按人均收入细分国际市场是经济因素细分。","material":null,"materialZh":null},{"id":"tiku_438","subject":"第2章 购买行为与市场细分","section":"选择题","type":"single","title":"","stem":"Which of the following statements is true of cultural factors that influence consumer behavior?","stemZh":"关于影响消费者行为的文化因素，以下哪项正确？","options":[{"k":"A","t":"Cultural influences on buying behavior are identical across countries.","zh":"各国文化对购买行为的影响完全相同。"},{"k":"B","t":"Social classes show distinct product and brand preferences in areas such as clothing and travel.","zh":"社会阶层在服装、旅游等领域表现出不同的产品和品牌偏好。"},{"k":"C","t":"Subcultures include nationalities and racial groups, but exclude religions.","zh":"亚文化包括国籍和种族群体，但不包括宗教。"},{"k":"D","t":"Subcultures are groups within which each individual has a unique and distinct value system.","zh":"亚文化是每个人拥有独特价值体系的群体。"},{"k":"E","t":"Hispanic Americans and African Americans are examples of racially-segregated groups and not subcultures.","zh":"拉美裔美国人和非裔美国人是种族隔离群体而非亚文化。"}],"answer":["B"],"bank":null,"raw":"","rawZh":"","explain":"社会阶层在服装、旅游等领域表现出不同的产品和品牌偏好，这是文化因素中社会阶层影响消费行为的正确表述；其他选项都低估或误读了亚文化与文化差异。","material":null,"materialZh":null},{"id":"tiku_454","subject":"第2章 购买行为与市场细分","section":"选择题","type":"single","title":"","stem":"A buyer's decisions are influenced by __________ such as the buyer's age and life-cycle stage, occupation, economic situation, lifestyle, personality, and self-concept.","stemZh":"购买者的决策受____影响，如年龄与生命周期阶段、职业、经济状况、生活方式、个性和自我概念。","options":[{"k":"A","t":"personal characteristics","zh":"个人特征"},{"k":"B","t":"stereotypes","zh":"刻板印象"},{"k":"C","t":"perceptions","zh":"感知"},{"k":"D","t":"attitudes","zh":"态度"},{"k":"E","t":"psychographics","zh":"心理特征"}],"answer":["A"],"bank":null,"raw":"","rawZh":"","explain":"年龄、生命周期阶段、职业、经济状况、生活方式、个性与自我概念都属于个人特征，会直接影响购买决策。","material":null,"materialZh":null},{"id":"tiku_470","subject":"第2章 购买行为与市场细分","section":"选择题","type":"single","title":"","stem":"The market researchers at HoneyCamp Foods gather daily sales data and sort it by product line and region. With the help of sophisticated tools and techniques, they develop the data needed by marketing managers to evaluate the market share of the company's different products and also to gain valuable market insights. This mix of people and procedures at HoneyCamp Foods that generate actionable marketing insights represents a(n) __________.","stemZh":"HoneyCamp Foods 的市场研究人员收集每日销售数据并按产品线、地区分类，借助复杂工具开发营销经理所需数据，以评估不同产品市场份额并获得市场洞察。这种产生可操作营销洞察的人员与流程组合是____。","options":[{"k":"A","t":"enterprise planning system","zh":"企业规划系统"},{"k":"B","t":"product mix","zh":"产品组合"},{"k":"C","t":"strategic planning system","zh":"战略规划系统"},{"k":"D","t":"marketing information system","zh":"营销信息系统"},{"k":"E","t":"business portfolio","zh":"业务组合"}],"answer":["D"],"bank":null,"raw":"","rawZh":"","explain":"人员、流程与工具结合，持续收集数据并生成可操作营销洞察的体系，是营销信息系统（MIS）。","material":null,"materialZh":null},{"id":"tiku_486","subject":"第2章 购买行为与市场细分","section":"选择题","type":"single","title":"","stem":"A __________ refers to the way a product is defined by consumers on important attributes—the place the product occupies in consumers' minds relative to competing products.","stemZh":"____指消费者依据重要属性定义产品的方式，即产品相对于竞争产品在消费者心智中的位置。","options":[{"k":"A","t":"core competency","zh":"核心竞争力"},{"k":"B","t":"value stream","zh":"价值流"},{"k":"C","t":"value proposition","zh":"价值主张"},{"k":"D","t":"product position","zh":"产品定位"},{"k":"E","t":"product specification","zh":"产品规格"}],"answer":["D"],"bank":null,"raw":"","rawZh":"","explain":"产品定位是产品在消费者心智中相对于竞品的位置，由消费者依据重要属性定义。","material":null,"materialZh":null},{"id":"tiku_503","subject":"第2章 购买行为与市场细分","section":"判断题","type":"tf","title":"","stem":"In the business buying process, business buyers determine which products and services their organizations need to purchase.","stemZh":"在企业购买过程中，企业购买者确定其组织需要采购哪些产品和服务。","options":[{"k":"True","t":"True","zh":"正确"},{"k":"False","t":"False","zh":"错误"}],"answer":["True"],"bank":null,"raw":"","rawZh":"","explain":"企业购买过程的第一步就是确定组织需要采购哪些产品和服务，表述正确。","material":null,"materialZh":null},{"id":"tiku_513","subject":"第2章 购买行为与市场细分","section":"判断题","type":"tf","title":"","stem":"The customer-driven marketing strategy involves four steps: market segmentation, market targeting, positioning, and differentiation.","stemZh":"顾客驱动型营销战略包括四个步骤：市场细分、目标市场选择、定位和差异化。","options":[{"k":"True","t":"True","zh":"正确"},{"k":"False","t":"False","zh":"错误"}],"answer":["True"],"bank":null,"raw":"","rawZh":"","explain":"顾客驱动型营销战略的四步为：市场细分→目标市场选择→定位→差异化，表述正确。","material":null,"materialZh":null},{"id":"tiku_523","subject":"第2章 购买行为与市场细分","section":"判断题","type":"tf","title":"","stem":"Demographic segmentation divides buyers into segments based on their knowledge, attitudes, uses, or responses concerning a product.","stemZh":"人口细分根据购买者对产品的知识、态度、使用或反应进行细分。","options":[{"k":"True","t":"True","zh":"正确"},{"k":"False","t":"False","zh":"错误"}],"answer":["False"],"bank":null,"raw":"","rawZh":"","explain":"按知识、态度、使用或反应划分属于心理或行为细分；人口细分依据的是年龄、收入、职业、教育等人口统计变量，故该说法错误。","material":null,"materialZh":null},{"id":"tiku_533","subject":"第2章 购买行为与市场细分","section":"判断题","type":"tf","title":"","stem":"A management information system assesses information needs, develops needed information, and helps decision makers use the information.","stemZh":"管理信息系统评估信息需求、开发所需信息并帮助决策者使用信息。","options":[{"k":"True","t":"True","zh":"正确"},{"k":"False","t":"False","zh":"错误"}],"answer":["True"],"bank":null,"raw":"","rawZh":"","explain":"管理信息系统评估信息需求、开发所需信息并帮助决策者使用信息，表述正确。","material":null,"materialZh":null},{"id":"tiku_543","subject":"第2章 购买行为与市场细分","section":"判断题","type":"tf","title":"","stem":"Using an undifferentiated marketing strategy, a firm decides to target several market segments and designs separate offers for each.","stemZh":"采用无差异营销策略时，企业决定瞄准若干细分市场并为每个市场设计不同的产品方案。","options":[{"k":"True","t":"True","zh":"正确"},{"k":"False","t":"False","zh":"错误"}],"answer":["False"],"bank":null,"raw":"","rawZh":"","explain":"无差异营销是面向整个市场使用单一营销组合；瞄准多个细分市场并分别设计产品方案是差异化营销，故该说法错误。","material":null,"materialZh":null},{"id":"tiku_554","subject":"第2章 购买行为与市场细分","section":"简答题","type":"essay","title":"","stem":"Distinguish between market segmentation and market targeting.","stemZh":"区分市场细分与目标市场选择。","options":[],"answer":[],"bank":null,"raw":"","rawZh":"","explain":"市场细分是把异质市场按需求、特征划分为相似群体；目标市场选择是评估各细分市场并决定服务哪些群体。前者是“分”，后者是“选”。","material":null,"materialZh":null},{"id":"tiku_558","subject":"第2章 购买行为与市场细分","section":"简答题","type":"essay","title":"","stem":"What is the function of a marketing information system (MIS)?","stemZh":"营销信息系统（MIS）的功能是什么？","options":[],"answer":[],"bank":null,"raw":"","rawZh":"","explain":"MIS 持续收集、处理、储存和传递营销信息，评估信息需求、开发所需信息，支持营销决策与绩效控制。","material":null,"materialZh":null},{"id":"tiku_562","subject":"第2章 购买行为与市场细分","section":"简答题","type":"essay","title":"","stem":"List and briefly characterize the six steps in the research process.","stemZh":"列出并简述调研过程的六个步骤。","options":[],"answer":[],"bank":null,"raw":"","rawZh":"","explain":"六个步骤：①界定问题与目标；②制定调研计划；③选择调研方法；④收集数据；⑤分析数据；⑥解释结果并撰写报告。","material":null,"materialZh":null},{"id":"tiku_572","subject":"第2章 购买行为与市场细分","section":"案例分析 2","type":"multi","title":"","stem":"When first entering the African market, from which aspect does TRANSSION firstly segments the African market? (Choose the best answer)","stemZh":"传音初次进入非洲市场时，首先从哪个方面细分非洲市场？（多选）","options":[{"k":"A","t":"demographic factors","zh":"人口因素"},{"k":"B","t":"geographical region factors","zh":"地理区域因素"},{"k":"C","t":"lifestyle factors","zh":"生活方式因素"},{"k":"D","t":"personality characteristics factors","zh":"个性特征因素"},{"k":"E","t":"user status factors","zh":"使用者状态因素"}],"answer":["B"],"bank":null,"raw":"","rawZh":"","explain":"传音初入非洲时按地理区域切入：从撒哈拉以南国家、二三线城市和偏远农村起步，因此答案是地理区域因素。","material":"From the very beginning of its establishment, TRANSSION conducts research on the global market and believes that emerging countries would have more space and speed of development than developed countries. TRANSSION has limited resources at the beginning of its business, and China's mobile phone market is highly competitive, so it needs to focus on emerging markets. At that time, some mobile phone manufacturers have entered India, Southeast Asia and other markets, and many mobile phone manufacturers consider that the African market is unprofitable, but the founders of TRANSSION chooses to have a try in the African market based on their previous overseas market experience.\n\nIn the global mobile phone market, both China and India have a population of 1 billion, and Africa as a whole has a population of 1 billion. At that time, in Africa, except for a few countries in North Africa and South Africa, the penetration rate of mobile phone in Sub-Saharan countries is mostly around 10% to 20%. The penetration rate of mobile phone in some African countries is still not high, so the market competition is much weaker.\n\nAs a new brand, when it first comes Africa, TRANSSION brings the effective strategy of \"surrounding the cities from the countryside\" in Chinese market to Africa. From the beginning, TRANSSION aims at Sub-Saharan countries, starting from poor areas such as second and third-tier cities and remote rural areas, to build channels, advertise, and take market share from strong pioneers such as Samsung and Nokia. When TRANSSION first enters Africa, there is a strong advertising campaign, from big cities to slums, from border towns to tourist cities, everywhere you go, you can see advertisements painted on the wall of TRANSSION mobile phone.\nTRANSSION is everywhere in Africa. It truly understands the needs of consumers and adjusts their products and marketing programs according to consumer demand. In the face of different infrastructure levels, economic consumption levels, natural conditions, consumer living habits, mobile phone use habits and other conditions in Africa, TRANSSION has found a number of market segments and develops a series of products highly adapted to the needs of the local market.","materialZh":"传音从成立之初就研究全球市场，认为新兴国家比发达国家有更大发展空间与速度。创业初期资源有限，中国手机市场竞争激烈，因此必须聚焦新兴市场。当时已有厂商进入印度、东南亚等地，许多厂商认为非洲无利可图，但传音创始人凭借以往海外经验决定试水非洲。\n全球手机市场中，中国和印度各有 10 亿人口，非洲整体也有 10 亿人口。当时除北非和南非少数国家外，撒哈拉以南非洲国家手机普及率大多只有 10%—20%，竞争弱得多。\n作为新品牌初入非洲，传音把中国市场的“农村包围城市”策略带到非洲，从撒哈拉以南国家入手，从二三线城市和偏远农村等贫困地区起步，建设渠道、投放广告，从三星、诺基亚等先行强者手中夺取份额。初入非洲时广告攻势猛烈，从大城市到贫民窟、从边境城镇到旅游城市，随处可见传音手机的墙体广告。\n传音遍布非洲，真正理解消费者需求，并据此调整产品与营销方案。面对非洲不同的基础设施、经济消费水平、自然条件、生活习惯和手机使用习惯，传音找到了若干细分市场，开发高度适配本地需求的产品。"},{"id":"tiku_588","subject":"第2章 购买行为与市场细分","section":"案例分析 2","type":"multi","title":"","stem":"What are the reasons why TRANSSION chooses to focus on the African market at the beginning of its business? (Choose more than one answer)","stemZh":"传音为何在创业之初选择聚焦非洲市场？（多选）","options":[{"k":"A","t":"TRANSSION has limited resources.","zh":"传音资源有限"},{"k":"B","t":"African markets are less competitive.","zh":"非洲市场竞争较弱"},{"k":"C","t":"Africa has a large population and market potential.","zh":"非洲人口多、市场潜力大"},{"k":"D","t":"African consumers have strong purchasing power.","zh":"非洲消费者购买力强"},{"k":"E","t":"TRANSSION has strong channels in Africa.","zh":"传音在非洲渠道强"}],"answer":["A","B","C"],"bank":null,"raw":"","rawZh":"","explain":"传音聚焦非洲是因为创业初期资源有限、中国市场竞争激烈，且非洲人口多、手机渗透率低、竞争较弱、潜力大；当时非洲消费者购买力并不强，传音在当地也没有现成渠道。","material":"From the very beginning of its establishment, TRANSSION conducts research on the global market and believes that emerging countries would have more space and speed of development than developed countries. TRANSSION has limited resources at the beginning of its business, and China's mobile phone market is highly competitive, so it needs to focus on emerging markets. At that time, some mobile phone manufacturers have entered India, Southeast Asia and other markets, and many mobile phone manufacturers consider that the African market is unprofitable, but the founders of TRANSSION chooses to have a try in the African market based on their previous overseas market experience.\n\nIn the global mobile phone market, both China and India have a population of 1 billion, and Africa as a whole has a population of 1 billion. At that time, in Africa, except for a few countries in North Africa and South Africa, the penetration rate of mobile phone in Sub-Saharan countries is mostly around 10% to 20%. The penetration rate of mobile phone in some African countries is still not high, so the market competition is much weaker.\n\nAs a new brand, when it first comes Africa, TRANSSION brings the effective strategy of \"surrounding the cities from the countryside\" in Chinese market to Africa. From the beginning, TRANSSION aims at Sub-Saharan countries, starting from poor areas such as second and third-tier cities and remote rural areas, to build channels, advertise, and take market share from strong pioneers such as Samsung and Nokia. When TRANSSION first enters Africa, there is a strong advertising campaign, from big cities to slums, from border towns to tourist cities, everywhere you go, you can see advertisements painted on the wall of TRANSSION mobile phone.\nTRANSSION is everywhere in Africa. It truly understands the needs of consumers and adjusts their products and marketing programs according to consumer demand. In the face of different infrastructure levels, economic consumption levels, natural conditions, consumer living habits, mobile phone use habits and other conditions in Africa, TRANSSION has found a number of market segments and develops a series of products highly adapted to the needs of the local market.","materialZh":"传音从成立之初就研究全球市场，认为新兴国家比发达国家有更大发展空间与速度。创业初期资源有限，中国手机市场竞争激烈，因此必须聚焦新兴市场。当时已有厂商进入印度、东南亚等地，许多厂商认为非洲无利可图，但传音创始人凭借以往海外经验决定试水非洲。\n全球手机市场中，中国和印度各有 10 亿人口，非洲整体也有 10 亿人口。当时除北非和南非少数国家外，撒哈拉以南非洲国家手机普及率大多只有 10%—20%，竞争弱得多。\n作为新品牌初入非洲，传音把中国市场的“农村包围城市”策略带到非洲，从撒哈拉以南国家入手，从二三线城市和偏远农村等贫困地区起步，建设渠道、投放广告，从三星、诺基亚等先行强者手中夺取份额。初入非洲时广告攻势猛烈，从大城市到贫民窟、从边境城镇到旅游城市，随处可见传音手机的墙体广告。\n传音遍布非洲，真正理解消费者需求，并据此调整产品与营销方案。面对非洲不同的基础设施、经济消费水平、自然条件、生活习惯和手机使用习惯，传音找到了若干细分市场，开发高度适配本地需求的产品。"},{"id":"tiku_604","subject":"第2章 购买行为与市场细分","section":"案例分析 2","type":"multi","title":"","stem":"According to the situation of the African market, what marketing methods are adopted to meet the needs of the African market? (Choose the best answer)","stemZh":"根据非洲市场情况，传音采用了哪些营销方法满足需求？（多选）","options":[{"k":"A","t":"centralized marketing","zh":"集中营销"},{"k":"B","t":"micro marketing","zh":"微观营销"},{"k":"C","t":"personal marketing","zh":"个人营销"},{"k":"D","t":"differentiated marketing","zh":"差异化营销"},{"k":"E","t":"global marketing","zh":"全球营销"}],"answer":["D"],"bank":null,"raw":"","rawZh":"","explain":"传音针对不同市场与消费层次开发不同产品、采用多品牌和差异化渠道，属于差异化营销；不是集中营销、微观营销或全球营销。","material":"From the very beginning of its establishment, TRANSSION conducts research on the global market and believes that emerging countries would have more space and speed of development than developed countries. TRANSSION has limited resources at the beginning of its business, and China's mobile phone market is highly competitive, so it needs to focus on emerging markets. At that time, some mobile phone manufacturers have entered India, Southeast Asia and other markets, and many mobile phone manufacturers consider that the African market is unprofitable, but the founders of TRANSSION chooses to have a try in the African market based on their previous overseas market experience.\n\nIn the global mobile phone market, both China and India have a population of 1 billion, and Africa as a whole has a population of 1 billion. At that time, in Africa, except for a few countries in North Africa and South Africa, the penetration rate of mobile phone in Sub-Saharan countries is mostly around 10% to 20%. The penetration rate of mobile phone in some African countries is still not high, so the market competition is much weaker.\n\nAs a new brand, when it first comes Africa, TRANSSION brings the effective strategy of \"surrounding the cities from the countryside\" in Chinese market to Africa. From the beginning, TRANSSION aims at Sub-Saharan countries, starting from poor areas such as second and third-tier cities and remote rural areas, to build channels, advertise, and take market share from strong pioneers such as Samsung and Nokia. When TRANSSION first enters Africa, there is a strong advertising campaign, from big cities to slums, from border towns to tourist cities, everywhere you go, you can see advertisements painted on the wall of TRANSSION mobile phone.\nTRANSSION is everywhere in Africa. It truly understands the needs of consumers and adjusts their products and marketing programs according to consumer demand. In the face of different infrastructure levels, economic consumption levels, natural conditions, consumer living habits, mobile phone use habits and other conditions in Africa, TRANSSION has found a number of market segments and develops a series of products highly adapted to the needs of the local market.","materialZh":"传音从成立之初就研究全球市场，认为新兴国家比发达国家有更大发展空间与速度。创业初期资源有限，中国手机市场竞争激烈，因此必须聚焦新兴市场。当时已有厂商进入印度、东南亚等地，许多厂商认为非洲无利可图，但传音创始人凭借以往海外经验决定试水非洲。\n全球手机市场中，中国和印度各有 10 亿人口，非洲整体也有 10 亿人口。当时除北非和南非少数国家外，撒哈拉以南非洲国家手机普及率大多只有 10%—20%，竞争弱得多。\n作为新品牌初入非洲，传音把中国市场的“农村包围城市”策略带到非洲，从撒哈拉以南国家入手，从二三线城市和偏远农村等贫困地区起步，建设渠道、投放广告，从三星、诺基亚等先行强者手中夺取份额。初入非洲时广告攻势猛烈，从大城市到贫民窟、从边境城镇到旅游城市，随处可见传音手机的墙体广告。\n传音遍布非洲，真正理解消费者需求，并据此调整产品与营销方案。面对非洲不同的基础设施、经济消费水平、自然条件、生活习惯和手机使用习惯，传音找到了若干细分市场，开发高度适配本地需求的产品。"},{"id":"tiku_620","subject":"第2章 购买行为与市场细分","section":"案例分析 2","type":"essay","title":"","stem":"Please describe how TRANSSION segments the market step by step and selects the target market.","stemZh":"请描述传音如何逐步细分市场并选择目标市场。","options":[],"answer":[],"bank":null,"raw":"","rawZh":"","explain":"传音先按地理区域与人口特征细分非洲市场，再依据收入、使用习惯与需求进一步细分；评估各细分市场的规模、增长、竞争与自身资源，选出需求未被满足、竞争较弱且自身能发挥优势的目标市场，最后以本地化产品和多品牌定位。","material":"From the very beginning of its establishment, TRANSSION conducts research on the global market and believes that emerging countries would have more space and speed of development than developed countries. TRANSSION has limited resources at the beginning of its business, and China's mobile phone market is highly competitive, so it needs to focus on emerging markets. At that time, some mobile phone manufacturers have entered India, Southeast Asia and other markets, and many mobile phone manufacturers consider that the African market is unprofitable, but the founders of TRANSSION chooses to have a try in the African market based on their previous overseas market experience.\n\nIn the global mobile phone market, both China and India have a population of 1 billion, and Africa as a whole has a population of 1 billion. At that time, in Africa, except for a few countries in North Africa and South Africa, the penetration rate of mobile phone in Sub-Saharan countries is mostly around 10% to 20%. The penetration rate of mobile phone in some African countries is still not high, so the market competition is much weaker.\n\nAs a new brand, when it first comes Africa, TRANSSION brings the effective strategy of \"surrounding the cities from the countryside\" in Chinese market to Africa. From the beginning, TRANSSION aims at Sub-Saharan countries, starting from poor areas such as second and third-tier cities and remote rural areas, to build channels, advertise, and take market share from strong pioneers such as Samsung and Nokia. When TRANSSION first enters Africa, there is a strong advertising campaign, from big cities to slums, from border towns to tourist cities, everywhere you go, you can see advertisements painted on the wall of TRANSSION mobile phone.\nTRANSSION is everywhere in Africa. It truly understands the needs of consumers and adjusts their products and marketing programs according to consumer demand. In the face of different infrastructure levels, economic consumption levels, natural conditions, consumer living habits, mobile phone use habits and other conditions in Africa, TRANSSION has found a number of market segments and develops a series of products highly adapted to the needs of the local market.","materialZh":"传音从成立之初就研究全球市场，认为新兴国家比发达国家有更大发展空间与速度。创业初期资源有限，中国手机市场竞争激烈，因此必须聚焦新兴市场。当时已有厂商进入印度、东南亚等地，许多厂商认为非洲无利可图，但传音创始人凭借以往海外经验决定试水非洲。\n全球手机市场中，中国和印度各有 10 亿人口，非洲整体也有 10 亿人口。当时除北非和南非少数国家外，撒哈拉以南非洲国家手机普及率大多只有 10%—20%，竞争弱得多。\n作为新品牌初入非洲，传音把中国市场的“农村包围城市”策略带到非洲，从撒哈拉以南国家入手，从二三线城市和偏远农村等贫困地区起步，建设渠道、投放广告，从三星、诺基亚等先行强者手中夺取份额。初入非洲时广告攻势猛烈，从大城市到贫民窟、从边境城镇到旅游城市，随处可见传音手机的墙体广告。\n传音遍布非洲，真正理解消费者需求，并据此调整产品与营销方案。面对非洲不同的基础设施、经济消费水平、自然条件、生活习惯和手机使用习惯，传音找到了若干细分市场，开发高度适配本地需求的产品。"},{"id":"tiku_625","subject":"第3章 产品与新产品开发","section":"选择题","type":"single","title":"","stem":"Which of the following is true with regard to products?","stemZh":"关于产品，以下哪项正确？","options":[{"k":"A","t":"The quality of products is far more difficult to measure than that of services.","zh":"产品质量远比服务质量难以衡量。"},{"k":"B","t":"Products do not include experiences, organizations, persons, places, and ideas.","zh":"产品不包括体验、组织、人物、地点和创意。"},{"k":"C","t":"Products are not meant for sale in the market.","zh":"产品不是用来在市场上出售的。"},{"k":"D","t":"Products include services, events, persons, places, organizations, ideas, or a mixture of these.","zh":"产品包括服务、事件、人物、地点、组织、创意或其组合。"},{"k":"E","t":"Products refer to only those activities that are essentially intangible.","zh":"产品仅指那些本质上无形的活动。"}],"answer":["D"],"bank":null,"raw":"","rawZh":"","explain":"产品不仅包括有形物品，也包括服务、事件、人物、地点、组织、创意或其组合；服务质量通常比产品质量更难衡量，且产品显然用于市场交换。","material":null,"materialZh":null},{"id":"tiku_641","subject":"第3章 产品与新产品开发","section":"选择题","type":"single","title":"","stem":"__________ are a form of product that consists of activities, benefits, or satisfactions offered for sale that are essentially intangible and do not result in the ownership of anything.","stemZh":"____是一种产品形式，由本质上无形、不会导致任何所有权转移的活动、利益或满足感构成，供出售。","options":[{"k":"A","t":"Liabilities","zh":"负债"},{"k":"B","t":"Services","zh":"服务"},{"k":"C","t":"Brands","zh":"品牌"},{"k":"D","t":"Consumer products","zh":"消费品"},{"k":"E","t":"Specialty products","zh":"特制品"}],"answer":["B"],"bank":null,"raw":"","rawZh":"","explain":"服务是无形的产品形式，不产生所有权转移，如运输、金融、教育等。","material":null,"materialZh":null},{"id":"tiku_657","subject":"第3章 产品与新产品开发","section":"选择题","type":"single","title":"","stem":"Product planners need to consider products and services on three levels. Each level adds more customer value. The most basic level is the __________, which addresses the question, \"What is the buyer really buying?\"","stemZh":"产品策划者需从三个层面考虑产品与服务，每层面增加更多顾客价值。最基本层面是____，它回答“购买者到底在买什么”。","options":[{"k":"A","t":"an actual product","zh":"实际产品"},{"k":"B","t":"an augmented product","zh":"延伸产品"},{"k":"C","t":"the core customer value","zh":"核心顾客价值"},{"k":"D","t":"co-branding","zh":"联合品牌"},{"k":"E","t":"exchange value","zh":"交换价值"}],"answer":["C"],"bank":null,"raw":"","rawZh":"","explain":"产品最基础的层面是核心顾客价值，回答“购买者真正买的是什么”——不是产品本身，而是其解决的问题或获得的利益。","material":null,"materialZh":null},{"id":"tiku_673","subject":"第3章 产品与新产品开发","section":"选择题","type":"single","title":"","stem":"Product planners need to consider products and services on three levels. At the second level, product planners must __________.","stemZh":"产品策划者需从三个层面考虑产品与服务。在第二层面，必须____。","options":[{"k":"A","t":"offer additional product support and after-sale services","zh":"提供更多产品支持和售后服务"},{"k":"B","t":"identify the core customer value that consumers seek from the product","zh":"确定消费者寻求的核心顾客价值"},{"k":"C","t":"turn the core benefit into an actual product","zh":"把核心利益转化为实际产品"},{"k":"D","t":"find out how they can create the most satisfying brand experience","zh":"找出如何创造最令人满意的品牌体验"},{"k":"E","t":"define the problem-solving benefits or services that consumers seek","zh":"定义消费者寻求的解决问题型利益或服务"}],"answer":["C"],"bank":null,"raw":"","rawZh":"","explain":"第二层是把核心利益转化为实际产品，即赋予品牌、包装、设计、质量等可感知属性。","material":null,"materialZh":null},{"id":"tiku_689","subject":"第3章 产品与新产品开发","section":"选择题","type":"single","title":"","stem":"Product planners need to consider products and services on three levels. At the third level, product planners must build __________.","stemZh":"在第三层面，产品策划者必须打造____。","options":[{"k":"A","t":"an actual product","zh":"实际产品"},{"k":"B","t":"an augmented product","zh":"延伸产品"},{"k":"C","t":"the core customer value","zh":"核心顾客价值"},{"k":"D","t":"a brand personality","zh":"品牌个性"},{"k":"E","t":"a basic product","zh":"基础产品"}],"answer":["B"],"bank":null,"raw":"","rawZh":"","explain":"第三层是延伸（附加）产品，通过安装、售后、保修、服务等为顾客增加价值。","material":null,"materialZh":null},{"id":"tiku_705","subject":"第3章 产品与新产品开发","section":"选择题","type":"single","title":"","stem":"Which of the following is a significant challenge presented by the product life cycle?","stemZh":"产品生命周期带来的重大挑战是？","options":[{"k":"A","t":"increased expenses","zh":"费用增加"},{"k":"B","t":"increased competition","zh":"竞争加剧"},{"k":"C","t":"new product development","zh":"新产品开发"},{"k":"D","t":"evaluation of results","zh":"结果评估"},{"k":"E","t":"recognizing the stages as a product goes through them","zh":"识别产品经历的各个阶段"}],"answer":["C"],"bank":null,"raw":"","rawZh":"","explain":"产品生命周期的核心挑战是识别产品处于导入、成长、成熟还是衰退阶段，因为各阶段需要不同的营销策略。","material":null,"materialZh":null},{"id":"tiku_721","subject":"第3章 产品与新产品开发","section":"选择题","type":"single","title":"","stem":"John's fascination for his grandmother's sherbet recipes inspired him to come up with a recipe for SherBetter, a gourmet sherbet for the American market. Which of the following stages of the new product development process does this exemplify?","stemZh":"John 对祖母的雪葩配方着迷，由此想出 SherBetter 配方——面向美国市场的高端雪葩。这体现了新产品开发流程的哪个阶段？","options":[{"k":"A","t":"idea screening","zh":"创意筛选"},{"k":"B","t":"idea generation","zh":"创意产生"},{"k":"C","t":"concept testing","zh":"概念测试"},{"k":"D","t":"product development","zh":"产品开发"},{"k":"E","t":"product manufacturing","zh":"产品制造"}],"answer":["B"],"bank":null,"raw":"","rawZh":"","explain":"从祖母配方获得灵感提出新产品构想，属于新产品开发流程的创意产生（idea generation）阶段。","material":null,"materialZh":null},{"id":"tiku_737","subject":"第3章 产品与新产品开发","section":"选择题","type":"single","title":"","stem":"Why are customers often considered the most important sources of new product ideas?","stemZh":"为什么顾客通常被视为新产品创意最重要的来源？","options":[{"k":"A","t":"Customers are close to the market and can pass along information about problems and new product possibilities.","zh":"顾客贴近市场，能传递问题和新品可能性的信息。"},{"k":"B","t":"The company can analyze customer questions and complaints to find new products that better solve consumer problems.","zh":"公司可分析顾客的问题与投诉，找到更好解决消费者问题的新产品。"},{"k":"C","t":"Customers buy competing new products, take them apart to see how they work, analyze sales, and then decide to purchase.","zh":"顾客购买竞争新产品，拆开研究其工作原理、分析销售后决定购买。"},{"k":"D","t":"Customers review the sales, costs, and profit projections for a new product to find out whether the product satisfies the company's objectives.","zh":"顾客审查新品的销售、成本和利润预测，判断是否符合公司目标。"},{"k":"E","t":"Customers estimate the minimum and maximum sales to assess the range of risk.","zh":"顾客估计最低和最高销量以评估风险范围。"}],"answer":["B"],"bank":null,"raw":"","rawZh":"","explain":"顾客贴近市场，能直接反馈痛点与潜在需求；企业也可通过分析顾客提问和投诉发现更好的产品方案，因此顾客是最重要的外部创意来源。","material":null,"materialZh":null},{"id":"tiku_753","subject":"第3章 产品与新产品开发","section":"选择题","type":"single","title":"","stem":"Executives at an automobile manufacturing company conducted a brainstorming session for selected employees. This session resulted in a large number of ideas for developing new cars after extensive R&D. The executives then planned to filter out the best ideas during the __________ stage.","stemZh":"某汽车公司高管让部分员工头脑风暴，经广泛研发后产生大量新车创意，随后计划在这一阶段筛选出最佳创意：____。","options":[{"k":"A","t":"business analysis","zh":"商业分析"},{"k":"B","t":"idea generation","zh":"创意产生"},{"k":"C","t":"concept testing","zh":"概念测试"},{"k":"D","t":"idea screening","zh":"创意筛选"},{"k":"E","t":"concept development","zh":"概念开发"}],"answer":["D"],"bank":null,"raw":"","rawZh":"","explain":"头脑风暴产生大量创意后，筛选出最佳创意属于创意筛选（idea screening）阶段。","material":null,"materialZh":null},{"id":"tiku_769","subject":"第3章 产品与新产品开发","section":"选择题","type":"single","title":"","stem":"Which of the following statements is true of the new product development process?","stemZh":"关于新产品开发流程，哪项正确？","options":[{"k":"A","t":"The purpose of the idea screening stage is to create a large number of ideas.","zh":"创意筛选阶段的目的是产生大量创意。"},{"k":"B","t":"Under the business analysis stage, if the new product satisfies the company's objectives, the product then moves to the product development stage.","zh":"在商业分析阶段，若新产品符合公司目标，则进入产品开发阶段。"},{"k":"C","t":"A product concept is the way consumers perceive an actual or potential product.","zh":"产品概念是消费者感知实际或潜在产品的方式。"},{"k":"D","t":"The concept testing stage is the stage at which the product and its proposed marketing program are introduced into realistic market settings.","zh":"概念测试阶段是把产品及其拟议营销方案投入真实市场环境的阶段。"},{"k":"E","t":"Commercialization is the process of inviting broad communities of people such as customers, employees, and scientists into the new product innovation process.","zh":"商业化是邀请顾客、员工、科学家等广泛群体参与新产品创新的过程。"}],"answer":["B"],"bank":null,"raw":"","rawZh":"","explain":"商业分析阶段评估新产品的销售、成本与利润是否符合公司目标，若符合则进入产品开发阶段；产生大量创意属创意产生，投入真实市场属试销。","material":null,"materialZh":null},{"id":"tiku_785","subject":"第3章 产品与新产品开发","section":"选择题","type":"single","title":"","stem":"Once managers of The Grecian Urn have decided on their product concept and marketing strategy, they can evaluate the business attractiveness of the proposal in the __________ stage of the new product development process.","stemZh":"一旦 The Grecian Urn 的管理者确定了产品概念和营销策略，便可在新产品开发流程的____阶段评估该方案的业务吸引力。","options":[{"k":"A","t":"business transformation","zh":"业务转型"},{"k":"B","t":"test marketing","zh":"试销"},{"k":"C","t":"business analysis","zh":"商业分析"},{"k":"D","t":"business process reengineering","zh":"业务流程再造"},{"k":"E","t":"concept testing","zh":"概念测试"}],"answer":["C"],"bank":null,"raw":"","rawZh":"","explain":"确定产品概念和营销策略后，评估方案的业务吸引力属于商业分析阶段。","material":null,"materialZh":null},{"id":"tiku_801","subject":"第3章 产品与新产品开发","section":"选择题","type":"single","title":"","stem":"In the __________ stage of the new product development process, products undergo rigorous tests to make sure that they perform safely and effectively, or that consumers will find value in them.","stemZh":"在新产品开发流程的____阶段，产品要经过严格测试，确保安全有效运行或消费者认为其有价值。","options":[{"k":"A","t":"product design","zh":"产品设计"},{"k":"B","t":"idea generation","zh":"创意产生"},{"k":"C","t":"concept development and testing","zh":"概念开发与测试"},{"k":"D","t":"product development","zh":"产品开发"},{"k":"E","t":"product activation","zh":"产品启动"}],"answer":["D"],"bank":null,"raw":"","rawZh":"","explain":"产品开发阶段把概念转化为实物产品，并进行严格的功能、安全与价值测试。","material":null,"materialZh":null},{"id":"tiku_817","subject":"第3章 产品与新产品开发","section":"选择题","type":"single","title":"","stem":"P&G introduced Duncan Hines ready-to-spread frosting in a small geographic area. When General Mills became aware of the product, it rushed to market its own Betty Crocker ready-to-spread frosting, which eclipsed the Duncan Hines product introduction.  This illustrates __________.","stemZh":"宝洁在小范围内推出 Duncan Hines 即涂糖霜。通用磨坊发现后迅速推出自己的 Betty Crocker 即涂糖霜，使 Duncan Hines 的上市黯然失色。这说明了____。","options":[{"k":"A","t":"why many companies engage in crowdsourcing","zh":"为何许多公司采用众包"},{"k":"B","t":"one of the problems associated with test marketing","zh":"试销带来的问题之一"},{"k":"C","t":"why prototypes are so important","zh":"原型为何如此重要"},{"k":"D","t":"how idea screening can make a product a commercial success","zh":"创意筛选如何使产品商业成功"},{"k":"E","t":"the importance of different sources for idea generation","zh":"不同创意来源的重要性"}],"answer":["B"],"bank":null,"raw":"","rawZh":"","explain":"宝洁在小范围试销 Duncan Hines 糖霜，被通用磨坊抢先推出竞品并盖过风头，说明试销可能泄露商业信息、给竞争者反应时间，这是试销的典型风险。","material":null,"materialZh":null},{"id":"tiku_833","subject":"第3章 产品与新产品开发","section":"选择题","type":"single","title":"","stem":"Steelz Inc. has designed a process that manufactures an improved version of steel more efficiently, which will save the firm both money and resources. In considering the launch of this new steel in the market, the firm must first decide on __________.","stemZh":"Steelz 设计出更高效地生产改良钢材的工艺，可节省资金与资源。在考虑将该钢材推向市场时，公司必须首先决定____。","options":[{"k":"A","t":"timing","zh":"时机"},{"k":"B","t":"location","zh":"地点"},{"k":"C","t":"organizational structure","zh":"组织结构"},{"k":"D","t":"test marketing","zh":"试销"},{"k":"E","t":"product mix","zh":"产品组合"}],"answer":["A"],"bank":null,"raw":"","rawZh":"","explain":"推出新产品前首先要决定时机（when），即何时进入市场；随后才考虑地点、规模等。","material":null,"materialZh":null},{"id":"tiku_849","subject":"第3章 产品与新产品开发","section":"选择题","type":"single","title":"","stem":"Kellogg's begins to sell its cereals in new markets after conducting extensive marketing research. After the cereal begins to appear in these new markets, the company increases its promotion expenditure to counteract competitive responses. Kellogg's is in the __________ stage of the product life cycle.","stemZh":"家乐氏在广泛调研后把麦片卖到新市场。产品进入新市场后，公司增加促销支出以抵消竞争者的反应。家乐氏处于产品生命周期的____阶段。","options":[{"k":"A","t":"introduction","zh":"导入"},{"k":"B","t":"growth","zh":"成长"},{"k":"C","t":"maturity","zh":"成熟"},{"k":"D","t":"decline","zh":"衰退"},{"k":"E","t":"adoption","zh":"采用"}],"answer":["B"],"bank":null,"raw":"","rawZh":"","explain":"产品进入新市场、销量上升且竞争者开始反应，企业增加促销以巩固份额，属于产品生命周期的成长阶段。","material":null,"materialZh":null},{"id":"tiku_865","subject":"第3章 产品与新产品开发","section":"选择题","type":"single","title":"","stem":"Due to dropping sales, a company that manufactures soaps begins to sell them to restaurants and hotels to extend their product's life. The soap manufacturer is in the __________ stage of product life cycle.","stemZh":"由于销量下滑，某肥皂制造商开始将产品卖给餐馆和酒店以延长产品寿命。该企业处于产品生命周期的____阶段。","options":[{"k":"A","t":"introduction","zh":"导入"},{"k":"B","t":"growth","zh":"成长"},{"k":"C","t":"maturity","zh":"成熟"},{"k":"D","t":"decline","zh":"衰退"},{"k":"E","t":"development","zh":"开发"}],"answer":["D"],"bank":null,"raw":"","rawZh":"","explain":"销量下滑、企业寻找新用途和新顾客（餐馆、酒店）以延长寿命，属于衰退阶段的策略。","material":null,"materialZh":null},{"id":"tiku_881","subject":"第3章 产品与新产品开发","section":"选择题","type":"single","title":"","stem":"Which of the following is a consequence of standardizing an international product?","stemZh":"国际产品标准化的结果是什么？","options":[{"k":"A","t":"image consistency","zh":"形象一致性"},{"k":"B","t":"regional design flexibility","zh":"区域设计灵活性"},{"k":"C","t":"decreased product demand","zh":"产品需求下降"},{"k":"D","t":"increased manufacturing costs","zh":"制造成本上升"},{"k":"E","t":"higher marketing costs","zh":"营销成本上升"}],"answer":["A"],"bank":null,"raw":"","rawZh":"","explain":"国际产品标准化能保持全球形象一致、降低研发与制造成本；代价是区域设计灵活性下降，而非上升。","material":null,"materialZh":null},{"id":"tiku_898","subject":"第3章 产品与新产品开发","section":"判断题","type":"tf","title":"","stem":"A firm can obtain new products through acquisition or new product development efforts.","stemZh":"企业可以通过收购或新产品开发获得新产品。","options":[{"k":"True","t":"True","zh":"正确"},{"k":"False","t":"False","zh":"错误"}],"answer":["True"],"bank":null,"raw":"","rawZh":"","explain":"企业获得新产品的两条主要途径是外部收购和内部新产品开发，表述正确。","material":null,"materialZh":null},{"id":"tiku_908","subject":"第3章 产品与新产品开发","section":"判断题","type":"tf","title":"","stem":"Companies seldom solicit ideas from customers during the idea generation stage of product development.","stemZh":"在产品开发的创意产生阶段，公司很少向顾客征集创意。","options":[{"k":"True","t":"True","zh":"正确"},{"k":"False","t":"False","zh":"错误"}],"answer":["False"],"bank":null,"raw":"","rawZh":"","explain":"顾客是最重要的外部创意来源，企业应在创意产生阶段广泛征集顾客意见，故该说法错误。","material":null,"materialZh":null},{"id":"tiku_918","subject":"第3章 产品与新产品开发","section":"判断题","type":"tf","title":"","stem":"A company launching a new product into the market must first decide where to launch the product.","stemZh":"向市场推出新产品的公司必须首先决定在哪里推出。","options":[{"k":"True","t":"True","zh":"正确"},{"k":"False","t":"False","zh":"错误"}],"answer":["False"],"bank":null,"raw":"","rawZh":"","explain":"推出新产品首先要决定的是上市时机（when），之后才是地点（where）等决策，故该说法错误。","material":null,"materialZh":null},{"id":"tiku_928","subject":"第3章 产品与新产品开发","section":"判断题","type":"tf","title":"","stem":"Sales of products decline because of technological advances, shifts in consumer tastes, and increased competition.","stemZh":"产品销量下降是因为技术进步、消费者口味变化和竞争加剧。","options":[{"k":"True","t":"True","zh":"正确"},{"k":"False","t":"False","zh":"错误"}],"answer":["True"],"bank":null,"raw":"","rawZh":"","explain":"技术进步、消费者口味变化和竞争加剧都会导致产品销量下降，表述正确。","material":null,"materialZh":null},{"id":"tiku_938","subject":"第3章 产品与新产品开发","section":"判断题","type":"tf","title":"","stem":"The distribution strategy during the decline stage of PLC involves building more intensive distribution networks.","stemZh":"产品生命周期衰退期的分销策略包括建立更密集的分销网络。","options":[{"k":"True","t":"True","zh":"正确"},{"k":"False","t":"False","zh":"错误"}],"answer":["False"],"bank":null,"raw":"","rawZh":"","explain":"衰退期通常压缩而不是扩张分销网络，集中资源于最盈利的渠道，故该说法错误。","material":null,"materialZh":null},{"id":"tiku_949","subject":"第3章 产品与新产品开发","section":"简答题","type":"essay","title":"","stem":"Why are competitors considered a good external idea source?","stemZh":"为什么竞争者被视为良好的外部创意来源？","options":[],"answer":[],"bank":null,"raw":"","rawZh":"","explain":"竞争者能揭示市场空白与未满足需求，其成功和失败展示哪些做法有效；通过标杆比较，企业可以发现差异点并改进新产品创意。","material":null,"materialZh":null},{"id":"tiku_953","subject":"第3章 产品与新产品开发","section":"简答题","type":"essay","title":"","stem":"Marketers can prolong the lives of many products in the maturity or decline stages of the PLC, sometimes even moving these products back into the growth stage. How is this undertaken?","stemZh":"营销人员可以延长许多产品处于成熟期或衰退期的寿命，有时甚至让产品重回成长期。这是如何做到的？","options":[],"answer":[],"bank":null,"raw":"","rawZh":"","explain":"可通过改进产品、增加新用途或新功能、进入新细分市场或新地区、重新定位品牌、调整价格促销、强化渠道与服务来延长成熟期，甚至使产品重回成长期。","material":null,"materialZh":null},{"id":"tiku_957","subject":"第3章 产品与新产品开发","section":"简答题","type":"essay","title":"","stem":"Define commercialization and explain two important decisions the company must make during this stage.","stemZh":"定义商业化，并说明公司在此阶段必须做出的两个重要决策。","options":[],"answer":[],"bank":null,"raw":"","rawZh":"","explain":"商业化是把新产品正式推向市场。两个关键决策：①时机（何时上市，包括抢先或跟进）；②地点（在单一市场、多个市场还是全球同步上市）。","material":null,"materialZh":null},{"id":"tiku_973","subject":"第3章 产品与新产品开发","section":"案例分析 3","type":"multi","title":"","stem":"What are the main sources of new product ideas for TRANSSION? (Choose more than one answer)","stemZh":"传音新产品创意的主要来源有哪些？（多选）","options":[{"k":"A","t":"competitor","zh":"竞争者"},{"k":"B","t":"distributor","zh":"经销商"},{"k":"C","t":"consumer","zh":"消费者"},{"k":"D","t":"supplier","zh":"供应商"},{"k":"E","t":"people inside the company","zh":"公司内部人员"}],"answer":["B","C","E"],"bank":null,"raw":"","rawZh":"","explain":"传音的创意来源于竞争者（三星等的做法与空白）、经销商/零售商的反馈以及消费者洞察；案例中未强调供应商和公司内部人员作为主要来源。","material":"When most mobile phone brands represented by \"Samsung\" are still competing for hardware specifications and \"international standard\" products, TRANSSION focuses on consumer experience at the very beginning, and pays great attention to details in terms of consumer insight and product research and development. They set up a strategic insight division dedicated to studying the habits of local users. Specifically, at the very beginning, TRANSSION communicates with customers of different categories in different countries and local retailers to gain insight into the local market, and develops products according to different interests, pain points and demands in different countries. TRANSSION not only has R&D center in Shenzhen, Shanghai, Beijing, but also has a cooperative design team in Paris, France and R&D center in Africa's most populous country Nigeria's Lagos and Kenya's capital, Nairobi. The latter two R&D center is mainly for localization work and is committed to improving the function of APP application, etc., in order to enhance the user experience. From the very beginning, TRANSSION pays attention to the brand, and uses mobile phone products close to consumer demand, excellent product quality and professional after-sales service to reverse the negative impression of Chinese products in the African market at that time. In Africa, TECNO, itel and other brands owned by TRANSSION (TECNO is a high-end and high-quality brand, and itel is a cost-effective feature phone brand) are often mistaken for local brands or German brands.\nTRANSSION develops new products for Africa's infrastructure and regional characteristics. For example, many parts of Africa are short of electricity. Even with the mobile phone network, many users still need to go somewhere else to pay for charging. To solve this problem, TRANSSION launches a long standby series of mobile phones. In many parts of Africa where street lights are not available at night, TRANSSION develops phones with enhanced flashlight function. Calling between different networks in Africa is expensive and Africans use multiple SIM cards. Therefore, TRANSSION first introduces dual SIM cards and dual standby phones in Africa. Some African countries have their own special languages and many other local languages, and local consumers' English is not very good, so TRANSSION develops mobile phones that support more local languages. The consumption starting point of African market consumers is low, the proportion of illiteracy is very large, thus feature phones featuring voice call occupies the main market in Africa, but TRANSSION’s feature phones can do the same as smart phones downloading games and other applications.\n\nTRANSSION also aims at the life and consumption habits of Africans and develops mobile phones with different functions. African people like to take photos and share them. But general mobile phones cannot take good photos for dark skin, so TRANSSION develops the function of taking pictures for dark skin. It’s very hot in Africa and consumers' hands are easy to sweat, so TRANSSION develops mobile phones with anti-sweat and anti-fall functions. Africans love music with strong sense of rhythm, so TRANSSION specially develops music mobile phone equipped with a number of high-power speakers.\nNowadays, TRANSSION not only owns many mobile phone brands to meet the demands of consumers with different consumption levels and product demands, but also develops its own ecological chain, including: professional after-sales service brand Carlcare, intelligent accessories brand Oraimo and household appliance brand Syinix. The company also expands its industrial chain to produce LED lamps and rechargeable electric fans for the African market.","materialZh":"当以三星为代表的多数手机品牌仍在比拼硬件规格和“国际标准”产品时，传音从一开始就聚焦消费者体验，在用户洞察与研发上下足功夫。公司设立战略洞察部门专门研究当地用户习惯：早期即与各国不同类别客户及本地零售商沟通，洞察当地市场，按各国不同兴趣、痛点和需求开发产品。传音不仅在深圳、上海、北京设有研发中心，还在法国巴黎设有合作设计团队，在非洲人口最多的国家尼日利亚拉各斯及肯尼亚首都内罗毕设有研发中心；后两者主要承担本地化工作，改进 APP 应用功能以提升用户体验。传音从一开始就重视品牌，用贴近需求的产品、优良品质和专业售后扭转当时中国产品在非洲的负面印象。旗下 TECNO（高端优质）和 itel（高性价比功能机）等品牌常被误认为本地品牌或德国品牌。\n传音针对非洲基础设施与区域特点开发新产品：许多地区缺电，即使用户有网络也需外出付费充电，于是推出长待机系列；夜间无路灯地区开发强化手电筒功能；跨网通话昂贵且非洲人习惯多卡，于是率先引入双卡双待；针对多语言环境开发支持更多本地语言的手机。非洲消费者消费起点低、文盲比例高，以语音通话为主的功能机占主流，传音的功能机却也能像智能机一样下载游戏等应用。\n传音还针对非洲人的生活与消费习惯开发功能机：非洲人爱拍照分享，但普通手机拍深色皮肤效果差，于是开发深色皮肤拍照功能；天气炎热手易出汗，于是开发防汗防摔手机；非洲人喜爱节奏感强的音乐，于是开发配有多个大功率扬声器的音乐手机。\n如今传音不仅拥有多个手机品牌满足不同消费层次与产品需求，还打造了自己的生态链：专业售后品牌 Carlcare、智能配件品牌 Oraimo、家电品牌 Syinix，并把产业链延伸到为非洲市场生产 LED 灯和可充电电风扇。"},{"id":"tiku_989","subject":"第3章 产品与新产品开发","section":"案例分析 3","type":"multi","title":"","stem":"As can be seen from the above, the key points of the new product development process of TRANSSION are: (Choose more than one answer)","stemZh":"由上述可见，传音新产品开发流程的关键点是：（多选）","options":[{"k":"A","t":"consumer-centered","zh":"以消费者为中心"},{"k":"B","t":"localized product innovation","zh":"本地化产品创新"},{"k":"C","t":"product R&D in China","zh":"在中国研发"},{"k":"D","t":"enhanced feature phone development","zh":"强化功能机开发"},{"k":"E","t":"acquisition of local manufacturers","zh":"收购本地制造商"}],"answer":["A","B"],"bank":null,"raw":"","rawZh":"","explain":"传音新产品开发的关键是以消费者为中心和本地化产品创新：设立洞察部门研究当地用户，针对缺电、多卡、多语言等本地痛点开发功能。","material":"When most mobile phone brands represented by \"Samsung\" are still competing for hardware specifications and \"international standard\" products, TRANSSION focuses on consumer experience at the very beginning, and pays great attention to details in terms of consumer insight and product research and development. They set up a strategic insight division dedicated to studying the habits of local users. Specifically, at the very beginning, TRANSSION communicates with customers of different categories in different countries and local retailers to gain insight into the local market, and develops products according to different interests, pain points and demands in different countries. TRANSSION not only has R&D center in Shenzhen, Shanghai, Beijing, but also has a cooperative design team in Paris, France and R&D center in Africa's most populous country Nigeria's Lagos and Kenya's capital, Nairobi. The latter two R&D center is mainly for localization work and is committed to improving the function of APP application, etc., in order to enhance the user experience. From the very beginning, TRANSSION pays attention to the brand, and uses mobile phone products close to consumer demand, excellent product quality and professional after-sales service to reverse the negative impression of Chinese products in the African market at that time. In Africa, TECNO, itel and other brands owned by TRANSSION (TECNO is a high-end and high-quality brand, and itel is a cost-effective feature phone brand) are often mistaken for local brands or German brands.\nTRANSSION develops new products for Africa's infrastructure and regional characteristics. For example, many parts of Africa are short of electricity. Even with the mobile phone network, many users still need to go somewhere else to pay for charging. To solve this problem, TRANSSION launches a long standby series of mobile phones. In many parts of Africa where street lights are not available at night, TRANSSION develops phones with enhanced flashlight function. Calling between different networks in Africa is expensive and Africans use multiple SIM cards. Therefore, TRANSSION first introduces dual SIM cards and dual standby phones in Africa. Some African countries have their own special languages and many other local languages, and local consumers' English is not very good, so TRANSSION develops mobile phones that support more local languages. The consumption starting point of African market consumers is low, the proportion of illiteracy is very large, thus feature phones featuring voice call occupies the main market in Africa, but TRANSSION’s feature phones can do the same as smart phones downloading games and other applications.\n\nTRANSSION also aims at the life and consumption habits of Africans and develops mobile phones with different functions. African people like to take photos and share them. But general mobile phones cannot take good photos for dark skin, so TRANSSION develops the function of taking pictures for dark skin. It’s very hot in Africa and consumers' hands are easy to sweat, so TRANSSION develops mobile phones with anti-sweat and anti-fall functions. Africans love music with strong sense of rhythm, so TRANSSION specially develops music mobile phone equipped with a number of high-power speakers.\nNowadays, TRANSSION not only owns many mobile phone brands to meet the demands of consumers with different consumption levels and product demands, but also develops its own ecological chain, including: professional after-sales service brand Carlcare, intelligent accessories brand Oraimo and household appliance brand Syinix. The company also expands its industrial chain to produce LED lamps and rechargeable electric fans for the African market.","materialZh":"当以三星为代表的多数手机品牌仍在比拼硬件规格和“国际标准”产品时，传音从一开始就聚焦消费者体验，在用户洞察与研发上下足功夫。公司设立战略洞察部门专门研究当地用户习惯：早期即与各国不同类别客户及本地零售商沟通，洞察当地市场，按各国不同兴趣、痛点和需求开发产品。传音不仅在深圳、上海、北京设有研发中心，还在法国巴黎设有合作设计团队，在非洲人口最多的国家尼日利亚拉各斯及肯尼亚首都内罗毕设有研发中心；后两者主要承担本地化工作，改进 APP 应用功能以提升用户体验。传音从一开始就重视品牌，用贴近需求的产品、优良品质和专业售后扭转当时中国产品在非洲的负面印象。旗下 TECNO（高端优质）和 itel（高性价比功能机）等品牌常被误认为本地品牌或德国品牌。\n传音针对非洲基础设施与区域特点开发新产品：许多地区缺电，即使用户有网络也需外出付费充电，于是推出长待机系列；夜间无路灯地区开发强化手电筒功能；跨网通话昂贵且非洲人习惯多卡，于是率先引入双卡双待；针对多语言环境开发支持更多本地语言的手机。非洲消费者消费起点低、文盲比例高，以语音通话为主的功能机占主流，传音的功能机却也能像智能机一样下载游戏等应用。\n传音还针对非洲人的生活与消费习惯开发功能机：非洲人爱拍照分享，但普通手机拍深色皮肤效果差，于是开发深色皮肤拍照功能；天气炎热手易出汗，于是开发防汗防摔手机；非洲人喜爱节奏感强的音乐，于是开发配有多个大功率扬声器的音乐手机。\n如今传音不仅拥有多个手机品牌满足不同消费层次与产品需求，还打造了自己的生态链：专业售后品牌 Carlcare、智能配件品牌 Oraimo、家电品牌 Syinix，并把产业链延伸到为非洲市场生产 LED 灯和可充电电风扇。"},{"id":"tiku_1005","subject":"第3章 产品与新产品开发","section":"案例分析 3","type":"multi","title":"","stem":"In the African market, how does TRANSSION expand its product portfolio? (Choose more than one answer)","stemZh":"在非洲市场，传音如何扩展产品组合？（多选）","options":[{"k":"A","t":"develop multi-series mobile phone products","zh":"开发多系列手机产品"},{"k":"B","t":"introduce excellent products from developed countries into the African market","zh":"把发达国家的优秀产品引入非洲"},{"k":"C","t":"expand the ecological chain of products","zh":"扩展产品生态链"},{"k":"D","t":"expand the industrial chain","zh":"扩展产业链"},{"k":"E","t":"adopt multiple brands","zh":"采用多品牌"}],"answer":["A","C","D","E"],"bank":null,"raw":"","rawZh":"","explain":"传音通过开发多系列手机、扩展生态链（售后、配件、家电）和延伸产业链（LED 灯、电风扇）、采用多品牌来扩展产品组合；并未把发达国家的成品直接引入非洲。","material":"When most mobile phone brands represented by \"Samsung\" are still competing for hardware specifications and \"international standard\" products, TRANSSION focuses on consumer experience at the very beginning, and pays great attention to details in terms of consumer insight and product research and development. They set up a strategic insight division dedicated to studying the habits of local users. Specifically, at the very beginning, TRANSSION communicates with customers of different categories in different countries and local retailers to gain insight into the local market, and develops products according to different interests, pain points and demands in different countries. TRANSSION not only has R&D center in Shenzhen, Shanghai, Beijing, but also has a cooperative design team in Paris, France and R&D center in Africa's most populous country Nigeria's Lagos and Kenya's capital, Nairobi. The latter two R&D center is mainly for localization work and is committed to improving the function of APP application, etc., in order to enhance the user experience. From the very beginning, TRANSSION pays attention to the brand, and uses mobile phone products close to consumer demand, excellent product quality and professional after-sales service to reverse the negative impression of Chinese products in the African market at that time. In Africa, TECNO, itel and other brands owned by TRANSSION (TECNO is a high-end and high-quality brand, and itel is a cost-effective feature phone brand) are often mistaken for local brands or German brands.\nTRANSSION develops new products for Africa's infrastructure and regional characteristics. For example, many parts of Africa are short of electricity. Even with the mobile phone network, many users still need to go somewhere else to pay for charging. To solve this problem, TRANSSION launches a long standby series of mobile phones. In many parts of Africa where street lights are not available at night, TRANSSION develops phones with enhanced flashlight function. Calling between different networks in Africa is expensive and Africans use multiple SIM cards. Therefore, TRANSSION first introduces dual SIM cards and dual standby phones in Africa. Some African countries have their own special languages and many other local languages, and local consumers' English is not very good, so TRANSSION develops mobile phones that support more local languages. The consumption starting point of African market consumers is low, the proportion of illiteracy is very large, thus feature phones featuring voice call occupies the main market in Africa, but TRANSSION’s feature phones can do the same as smart phones downloading games and other applications.\n\nTRANSSION also aims at the life and consumption habits of Africans and develops mobile phones with different functions. African people like to take photos and share them. But general mobile phones cannot take good photos for dark skin, so TRANSSION develops the function of taking pictures for dark skin. It’s very hot in Africa and consumers' hands are easy to sweat, so TRANSSION develops mobile phones with anti-sweat and anti-fall functions. Africans love music with strong sense of rhythm, so TRANSSION specially develops music mobile phone equipped with a number of high-power speakers.\nNowadays, TRANSSION not only owns many mobile phone brands to meet the demands of consumers with different consumption levels and product demands, but also develops its own ecological chain, including: professional after-sales service brand Carlcare, intelligent accessories brand Oraimo and household appliance brand Syinix. The company also expands its industrial chain to produce LED lamps and rechargeable electric fans for the African market.","materialZh":"当以三星为代表的多数手机品牌仍在比拼硬件规格和“国际标准”产品时，传音从一开始就聚焦消费者体验，在用户洞察与研发上下足功夫。公司设立战略洞察部门专门研究当地用户习惯：早期即与各国不同类别客户及本地零售商沟通，洞察当地市场，按各国不同兴趣、痛点和需求开发产品。传音不仅在深圳、上海、北京设有研发中心，还在法国巴黎设有合作设计团队，在非洲人口最多的国家尼日利亚拉各斯及肯尼亚首都内罗毕设有研发中心；后两者主要承担本地化工作，改进 APP 应用功能以提升用户体验。传音从一开始就重视品牌，用贴近需求的产品、优良品质和专业售后扭转当时中国产品在非洲的负面印象。旗下 TECNO（高端优质）和 itel（高性价比功能机）等品牌常被误认为本地品牌或德国品牌。\n传音针对非洲基础设施与区域特点开发新产品：许多地区缺电，即使用户有网络也需外出付费充电，于是推出长待机系列；夜间无路灯地区开发强化手电筒功能；跨网通话昂贵且非洲人习惯多卡，于是率先引入双卡双待；针对多语言环境开发支持更多本地语言的手机。非洲消费者消费起点低、文盲比例高，以语音通话为主的功能机占主流，传音的功能机却也能像智能机一样下载游戏等应用。\n传音还针对非洲人的生活与消费习惯开发功能机：非洲人爱拍照分享，但普通手机拍深色皮肤效果差，于是开发深色皮肤拍照功能；天气炎热手易出汗，于是开发防汗防摔手机；非洲人喜爱节奏感强的音乐，于是开发配有多个大功率扬声器的音乐手机。\n如今传音不仅拥有多个手机品牌满足不同消费层次与产品需求，还打造了自己的生态链：专业售后品牌 Carlcare、智能配件品牌 Oraimo、家电品牌 Syinix，并把产业链延伸到为非洲市场生产 LED 灯和可充电电风扇。"},{"id":"tiku_1021","subject":"第3章 产品与新产品开发","section":"案例分析 3","type":"essay","title":"","stem":"In the strategy of standardization and adaptation to local conditions, which strategy does the company choose to use to guide product development? Please analyze and illustrate the reasons for choosing this strategy from three aspects: the situation of the target market, the product itself and its characteristics, the characteristics of the company or the situation.","stemZh":"在标准化与本地化适应的策略中，该公司选择使用哪种策略？","options":[],"answer":[],"bank":null,"raw":"","rawZh":"","explain":"传音采取“全球标准化平台 + 本地化适应”的组合策略：核心研发、品质与品牌体系相对标准化，同时针对非洲条件开发长待机、强手电、双卡双待、多语言等功能，即“全球思考、本地行动”。","material":"When most mobile phone brands represented by \"Samsung\" are still competing for hardware specifications and \"international standard\" products, TRANSSION focuses on consumer experience at the very beginning, and pays great attention to details in terms of consumer insight and product research and development. They set up a strategic insight division dedicated to studying the habits of local users. Specifically, at the very beginning, TRANSSION communicates with customers of different categories in different countries and local retailers to gain insight into the local market, and develops products according to different interests, pain points and demands in different countries. TRANSSION not only has R&D center in Shenzhen, Shanghai, Beijing, but also has a cooperative design team in Paris, France and R&D center in Africa's most populous country Nigeria's Lagos and Kenya's capital, Nairobi. The latter two R&D center is mainly for localization work and is committed to improving the function of APP application, etc., in order to enhance the user experience. From the very beginning, TRANSSION pays attention to the brand, and uses mobile phone products close to consumer demand, excellent product quality and professional after-sales service to reverse the negative impression of Chinese products in the African market at that time. In Africa, TECNO, itel and other brands owned by TRANSSION (TECNO is a high-end and high-quality brand, and itel is a cost-effective feature phone brand) are often mistaken for local brands or German brands.\nTRANSSION develops new products for Africa's infrastructure and regional characteristics. For example, many parts of Africa are short of electricity. Even with the mobile phone network, many users still need to go somewhere else to pay for charging. To solve this problem, TRANSSION launches a long standby series of mobile phones. In many parts of Africa where street lights are not available at night, TRANSSION develops phones with enhanced flashlight function. Calling between different networks in Africa is expensive and Africans use multiple SIM cards. Therefore, TRANSSION first introduces dual SIM cards and dual standby phones in Africa. Some African countries have their own special languages and many other local languages, and local consumers' English is not very good, so TRANSSION develops mobile phones that support more local languages. The consumption starting point of African market consumers is low, the proportion of illiteracy is very large, thus feature phones featuring voice call occupies the main market in Africa, but TRANSSION’s feature phones can do the same as smart phones downloading games and other applications.\n\nTRANSSION also aims at the life and consumption habits of Africans and develops mobile phones with different functions. African people like to take photos and share them. But general mobile phones cannot take good photos for dark skin, so TRANSSION develops the function of taking pictures for dark skin. It’s very hot in Africa and consumers' hands are easy to sweat, so TRANSSION develops mobile phones with anti-sweat and anti-fall functions. Africans love music with strong sense of rhythm, so TRANSSION specially develops music mobile phone equipped with a number of high-power speakers.\nNowadays, TRANSSION not only owns many mobile phone brands to meet the demands of consumers with different consumption levels and product demands, but also develops its own ecological chain, including: professional after-sales service brand Carlcare, intelligent accessories brand Oraimo and household appliance brand Syinix. The company also expands its industrial chain to produce LED lamps and rechargeable electric fans for the African market.","materialZh":"当以三星为代表的多数手机品牌仍在比拼硬件规格和“国际标准”产品时，传音从一开始就聚焦消费者体验，在用户洞察与研发上下足功夫。公司设立战略洞察部门专门研究当地用户习惯：早期即与各国不同类别客户及本地零售商沟通，洞察当地市场，按各国不同兴趣、痛点和需求开发产品。传音不仅在深圳、上海、北京设有研发中心，还在法国巴黎设有合作设计团队，在非洲人口最多的国家尼日利亚拉各斯及肯尼亚首都内罗毕设有研发中心；后两者主要承担本地化工作，改进 APP 应用功能以提升用户体验。传音从一开始就重视品牌，用贴近需求的产品、优良品质和专业售后扭转当时中国产品在非洲的负面印象。旗下 TECNO（高端优质）和 itel（高性价比功能机）等品牌常被误认为本地品牌或德国品牌。\n传音针对非洲基础设施与区域特点开发新产品：许多地区缺电，即使用户有网络也需外出付费充电，于是推出长待机系列；夜间无路灯地区开发强化手电筒功能；跨网通话昂贵且非洲人习惯多卡，于是率先引入双卡双待；针对多语言环境开发支持更多本地语言的手机。非洲消费者消费起点低、文盲比例高，以语音通话为主的功能机占主流，传音的功能机却也能像智能机一样下载游戏等应用。\n传音还针对非洲人的生活与消费习惯开发功能机：非洲人爱拍照分享，但普通手机拍深色皮肤效果差，于是开发深色皮肤拍照功能；天气炎热手易出汗，于是开发防汗防摔手机；非洲人喜爱节奏感强的音乐，于是开发配有多个大功率扬声器的音乐手机。\n如今传音不仅拥有多个手机品牌满足不同消费层次与产品需求，还打造了自己的生态链：专业售后品牌 Carlcare、智能配件品牌 Oraimo、家电品牌 Syinix，并把产业链延伸到为非洲市场生产 LED 灯和可充电电风扇。"},{"id":"tiku_1026","subject":"第4章 国际市场进入策略","section":"选择题","type":"single","title":"","stem":"For Starbucks and other companies whose business models include a service component, it is not recommended that they use one of the following methods for going global.","stemZh":"对于星巴克等商业模式包含服务成分的公司，不建议采用以下哪种方式出海？","options":[{"k":"A","t":"joint ventures","zh":"合资"},{"k":"B","t":"licensing","zh":"许可"},{"k":"C","t":"100-percent ownership","zh":"100% 独资"},{"k":"D","t":"exporting","zh":"出口"},{"k":"E","t":"franchising","zh":"特许经营"}],"answer":["D"],"bank":null,"raw":"","rawZh":"","explain":"含服务成分的业务需要当地交付、人员与客户关系，单纯出口难以支撑；更适合合资、许可、独资或特许经营等本地存在方式。","material":null,"materialZh":null},{"id":"tiku_1042","subject":"第4章 国际市场进入策略","section":"选择题","type":"single","title":"","stem":"One of the advantages of licensing is __________.","stemZh":"许可经营的优势之一是____。","options":[{"k":"A","t":"licensees have limited control","zh":"被许可人控制有限"},{"k":"B","t":"licensees have considerable autonomy","zh":"被许可人拥有相当自主权"},{"k":"C","t":"license agreements have short life","zh":"许可协议期限短"},{"k":"D","t":"licensees can develop similar products","zh":"被许可人可开发类似产品"},{"k":"E","t":"licensees have considerable leverage","zh":"被许可人拥有相当议价能力"}],"answer":["B"],"bank":null,"raw":"","rawZh":"","explain":"许可经营中，被许可人利用自有资源运营，拥有较大自主权；但也因此许可方控制有限，这是特点而非优势。","material":null,"materialZh":null},{"id":"tiku_1058","subject":"第4章 国际市场进入策略","section":"选择题","type":"single","title":"","stem":"Would-be franchisors ask all of the following questions except one before expanding overseas :","stemZh":"意向特许人在海外扩张前会问以下所有问题，除了一个：","options":[{"k":"A","t":"How tough is the local competition?","zh":"当地竞争有多激烈？"},{"k":"B","t":"Does the government respect trademark and copyrights?","zh":"政府是否尊重商标和版权？"},{"k":"C","t":"Can profits be easily repatriated?","zh":"利润能否轻易汇回？"},{"k":"D","t":"Can products be easily counterfeited?","zh":"产品是否容易被仿冒？"},{"k":"E","t":"Is commercial space available?","zh":"是否有商业空间？"}],"answer":["D"],"bank":null,"raw":"","rawZh":"","explain":"产品是否容易被仿冒更多是许可或制造决策的顾虑；特许经营扩张前更关注当地竞争、知识产权保护、利润汇回和商业空间。","material":null,"materialZh":null},{"id":"tiku_1074","subject":"第4章 国际市场进入策略","section":"选择题","type":"single","title":"","stem":"The agreements that allow McDonald's franchisees around the globe to use McDonald's trademarked name and menu items represent, in essence, which form of market entry?","stemZh":"允许全球麦当劳加盟商使用麦当劳商标名称和菜单项目的协议，本质上是哪种市场进入方式？","options":[{"k":"A","t":"joint ventures","zh":"合资"},{"k":"B","t":"franchising","zh":"特许经营"},{"k":"C","t":"100% ownership","zh":"100% 所有"},{"k":"D","t":"exporting","zh":"出口"},{"k":"E","t":"acquisition","zh":"收购"}],"answer":["B"],"bank":null,"raw":"","rawZh":"","explain":"麦当劳通过合同允许加盟商使用商标和菜单、并按统一模式经营，本质上是特许经营（franchising）。","material":null,"materialZh":null},{"id":"tiku_1090","subject":"第4章 国际市场进入策略","section":"选择题","type":"single","title":"","stem":"Honda has invested $550 million in building an assembly plant in Greensburg, Indiana; IKEA spent nearly $2 billion to open stores in Russia; and South Korea's LG Electronics purchased a 58% stake in Zenith Electronics.  All of these are examples of __________.","stemZh":"本田在印第安纳州格林斯堡投资 5.5 亿美元建组装厂；宜家花近 20 亿美元在俄罗斯开店；韩国 LG 电子收购 Zenith Electronics 58% 股份。这些都是____的例子。","options":[{"k":"A","t":"acquisition","zh":"收购"},{"k":"B","t":"licensing","zh":"许可"},{"k":"C","t":"franchising","zh":"特许经营"},{"k":"D","t":"FDI","zh":"对外直接投资"},{"k":"E","t":"exporting","zh":"出口"}],"answer":["D"],"bank":null,"raw":"","rawZh":"","explain":"本田建厂、宜家开店、LG 收购股份都是在海外进行直接投资并取得经营权，属于对外直接投资（FDI）。","material":null,"materialZh":null},{"id":"tiku_1106","subject":"第4章 国际市场进入策略","section":"选择题","type":"single","title":"","stem":"Disadvantages of joint venturing can include all of the following except __________.","stemZh":"合资的缺点包括以下所有，除了____。","options":[{"k":"A","t":"joint venture partners must share rewards as well as risks","zh":"合资伙伴必须共享收益也共担风险"},{"k":"B","t":"joint ventures allow partners to achieve synergy","zh":"合资使伙伴实现协同效应"},{"k":"C","t":"joint ventures can have the potential for conflict between partners","zh":"合资可能在伙伴间产生冲突"},{"k":"D","t":"a dynamic joint venture partner can evolve into a strong competitor","zh":"有活力的合资伙伴可能变成强劲竞争者"},{"k":"E","t":"a company incurs very significant costs by joint venturing","zh":"公司合资需承担非常高的成本"}],"answer":["B"],"bank":null,"raw":"","rawZh":"","explain":"合资能让伙伴实现协同效应，这是优点而非缺点；共享收益风险、潜在冲突、伙伴变成竞争者以及高成本才是合资的缺点。","material":null,"materialZh":null},{"id":"tiku_1122","subject":"第4章 国际市场进入策略","section":"选择题","type":"single","title":"","stem":"As a general rule, the Chinese government allows foreign companies to participate in its market only if those companies agree to establish operations with local Chinese enterprises. Which market entry mode would be the appropriate choice under these circumstances?","stemZh":"一般规则下，中国政府只允许外国公司在同意与中国本土企业建立经营实体的条件下进入市场。这种情况下合适的进入方式是？","options":[{"k":"A","t":"acquisition","zh":"收购"},{"k":"B","t":"licensing","zh":"许可"},{"k":"C","t":"joint venture","zh":"合资"},{"k":"D","t":"exporting","zh":"出口"},{"k":"E","t":"franchising","zh":"特许经营"}],"answer":["C"],"bank":null,"raw":"","rawZh":"","explain":"中国政府要求外资与中国本土企业共同设立经营实体时，合资（joint venture）是合适的进入方式。","material":null,"materialZh":null},{"id":"tiku_1138","subject":"第4章 国际市场进入策略","section":"选择题","type":"single","title":"","stem":"The only marketing mix element that is applicable in export selling is __________.","stemZh":"出口销售中唯一适用的营销组合要素是____。","options":[{"k":"A","t":"price","zh":"价格"},{"k":"B","t":"product","zh":"产品"},{"k":"C","t":"promotion","zh":"促销"},{"k":"D","t":"place","zh":"渠道"},{"k":"E","t":"process","zh":"过程"}],"answer":["D"],"bank":null,"raw":"","rawZh":"","explain":"出口销售（export selling）只负责把产品卖到海外，即渠道（place）环节；产品、价格、促销通常由当地中间商决定。","material":null,"materialZh":null},{"id":"tiku_1154","subject":"第4章 国际市场进入策略","section":"选择题","type":"single","title":"","stem":"The possible arrangements of the responsibilities for handling exports include all of the following except __________.","stemZh":"处理出口责任的安排包括以下所有，除了____。","options":[{"k":"A","t":"as a part-time activity performed by domestic employees","zh":"由国内员工兼职完成"},{"k":"B","t":"through an export partner affiliated with the domestic marketing structure","zh":"通过与国内营销结构关联的出口伙伴"},{"k":"C","t":"through an export department within an international division","zh":"通过国际事业部内的出口部门"},{"k":"D","t":"through an export department that is independent of the domestic marketing structure","zh":"通过独立于国内营销结构的出口部门"},{"k":"E","t":"through an export department of an embassy in a foreign country","zh":"通过驻外使馆的出口部门"}],"answer":["E"],"bank":null,"raw":"","rawZh":"","explain":"出口职责可安排为兼职出口、关联出口伙伴、国际 division 内出口部或独立出口部；驻外使馆的出口部门不是企业的出口组织安排。","material":null,"materialZh":null},{"id":"tiku_1170","subject":"第4章 国际市场进入策略","section":"选择题","type":"single","title":"","stem":"Which of the following is an indirect business marketing channel?","stemZh":"以下哪项是间接企业营销渠道？","options":[{"k":"A","t":"producer to retailer to business distributor","zh":"生产者→零售商→企业分销商"},{"k":"B","t":"producer to wholesaler to retailer to end consumer","zh":"生产者→批发商→零售商→终端消费者"},{"k":"C","t":"producer to end-consumer to business distributor","zh":"生产者→终端消费者→企业分销商"},{"k":"D","t":"producer to retailer","zh":"生产者→零售商"},{"k":"E","t":"producer to business distributor to business customer","zh":"生产者→企业分销商→企业客户"}],"answer":["E"],"bank":null,"raw":"","rawZh":"","explain":"生产者→企业分销商→企业客户经过中间环节，属于间接企业营销渠道；生产者直接卖给零售商或终端消费者属于直接渠道。","material":null,"materialZh":null},{"id":"tiku_1187","subject":"第4章 国际市场进入策略","section":"判断题","type":"tf","title":"","stem":"Licensing is a contractual agreement whereby one company (the licensor) makes a legally protected asset available to another company (the licensee) in exchange for royalties, license fees, or some other form of compensation.","stemZh":"许可经营是一种合同协议，一家公司（许可方）将受法律保护的资产提供给另一家公司（被许可方），以换取特许权使用费、许可费或其他形式的报酬。","options":[{"k":"True","t":"True","zh":"正确"},{"k":"False","t":"False","zh":"错误"}],"answer":["True"],"bank":null,"raw":"","rawZh":"","explain":"许可经营是合同安排：许可方提供受法律保护的资产（商标、专利、技术），被许可方支付特许权使用费或许可费，表述正确。","material":null,"materialZh":null},{"id":"tiku_1197","subject":"第4章 国际市场进入策略","section":"判断题","type":"tf","title":"","stem":"Organizations as diverse as Disney, Caterpillar, and the National Basketball Association make extensive use of licensing in overseas markets.","stemZh":"像迪士尼、卡特彼勒、NBA 这样各异的组织在海外市场广泛使用许可经营。","options":[{"k":"True","t":"True","zh":"正确"},{"k":"False","t":"False","zh":"错误"}],"answer":["True"],"bank":null,"raw":"","rawZh":"","explain":"迪士尼、卡特彼勒、NBA 都通过品牌授权在海外获得收入，是许可经营的典型使用者，表述正确。","material":null,"materialZh":null},{"id":"tiku_1207","subject":"第4章 国际市场进入策略","section":"判断题","type":"tf","title":"","stem":"Franchising is a variation of licensing strategy in which there is a contract between the parent company franchiser and a franchisee that allows the franchisee to operate a business developed by the franchiser in return for all rights for operations.","stemZh":"特许经营是许可战略的一种变体，母公司特许人与被特许人签订合同，允许被特许人经营特许人开发的业务，以换取全部经营权利。","options":[{"k":"True","t":"True","zh":"正确"},{"k":"False","t":"False","zh":"错误"}],"answer":["False"],"bank":null,"raw":"","rawZh":"","explain":"特许经营中被特许人获得经营授权，但特许人保留商标控制和经营标准要求，并非让渡“全部经营权利”，故该说法错误。","material":null,"materialZh":null},{"id":"tiku_1217","subject":"第4章 国际市场进入策略","section":"判断题","type":"tf","title":"","stem":"By pursuing a joint venture entry strategy, a company can't limit its financial risk as well as its exposure to political uncertainty.","stemZh":"通过合资进入战略，公司无法限制其财务风险以及政治不确定性带来的风险敞口。","options":[{"k":"True","t":"True","zh":"正确"},{"k":"False","t":"False","zh":"错误"}],"answer":["False"],"bank":null,"raw":"","rawZh":"","explain":"合资的特点正是与当地伙伴共担风险，从而限制财务风险和政治不确定性敞口，故该说法错误。","material":null,"materialZh":null},{"id":"tiku_1227","subject":"第4章 国际市场进入策略","section":"判断题","type":"tf","title":"","stem":"Licensing, joint ventures, minority or majority equity stake, and ownership are points along a continuum of alternative strategies for global market entry and expansion.","stemZh":"许可经营、合资、少数或多数股权以及独资，是全球市场进入与扩张的替代战略连续体上的不同点。","options":[{"k":"True","t":"True","zh":"正确"},{"k":"False","t":"False","zh":"错误"}],"answer":["True"],"bank":null,"raw":"","rawZh":"","explain":"许可、合资、少数/多数股权和独资构成从低控制、低投入到高控制、高投入的连续战略谱系，表述正确。","material":null,"materialZh":null},{"id":"tiku_1238","subject":"第4章 国际市场进入策略","section":"简答题","type":"essay","title":"","stem":"Define trade barriers. Explain the basics of tariff barriers and non-tariff barriers.","stemZh":"定义贸易壁垒，说明关税壁垒与非关税壁垒的基本原理。","options":[],"answer":[],"bank":null,"raw":"","rawZh":"","explain":"贸易壁垒是政府限制跨国商品与服务流动的措施。关税壁垒对进口商品征税以提高价格、保护本国产业；非关税壁垒包括进口配额、许可证、补贴、技术标准、外汇管制、本地成分要求等，形式更隐蔽。","material":null,"materialZh":null},{"id":"tiku_1242","subject":"第4章 国际市场进入策略","section":"简答题","type":"essay","title":"","stem":"McDonald's and other fast food restaurants have benefited tremendously by using franchising as a mode of entry into different countries. What are the benefits of franchising and how does it differ from licensing?","stemZh":"麦当劳等快餐店通过特许经营作为进入不同国家的方式获益巨大。特许经营有哪些好处，它与许可经营有何不同？","options":[],"answer":[],"bank":null,"raw":"","rawZh":"","explain":"特许经营优势：资本投入少、扩张快、加盟商积极性高且熟悉当地市场、风险共担、收入稳定。与许可经营的区别：特许经营不仅授权商标，还提供整套经营模式、培训与营销支持并控制运营；许可经营主要授权知识产权或技术，控制程度低、支持少。","material":null,"materialZh":null},{"id":"tiku_1246","subject":"第4章 国际市场进入策略","section":"简答题","type":"essay","title":"","stem":"Exporting is considered as essentially a developmental process. What are the stages in which this process can be divided?","stemZh":"出口本质上是一个发展过程。这个过程可分为哪些阶段？","options":[],"answer":[],"bank":null,"raw":"","rawZh":"","explain":"出口是渐进发展过程，通常分为：①偶然/被动出口；②借助国内中间商主动出口；③设立出口部门；④在海外设立销售分支或子公司；⑤开展全球营销与当地生产运营。","material":null,"materialZh":null},{"id":"tiku_1266","subject":"第4章 国际市场进入策略","section":"案例分析 4","type":"multi","title":"","stem":"According to the above information, what factors do you think should be analyzed when selecting the entry strategy of the African market? (Choose more than one answer)","stemZh":"根据上述信息，选择进入战略时应分析哪些因素？（多选）","options":[{"k":"A","t":"the investment environment of the destination country","zh":"目标国投资环境"},{"k":"B","t":"tax policies of the destination country","zh":"目标国税收政策"},{"k":"C","t":"foreign exchange management policies of the destination country","zh":"目标国外汇管理政策"},{"k":"D","t":"products of competitors","zh":"竞争者产品"},{"k":"E","t":"import quotas of the destination country","zh":"目标国进口配额"}],"answer":["A","B","C"],"bank":null,"raw":"","rawZh":"","explain":"选择进入战略需分析目标国投资环境、税收政策、外汇管理政策、进口配额等制度与环境因素；竞争者产品不属案例列出的进入决策要素。","material":"Through analysis and investigation, TRANSSION believes that the African market is a huge market with regional characteristics. However, there are as many as 54 African countries with diverse national conditions and different market opportunities and development prospects.\nThe investment environment in many African countries is not perfect, and it takes more time and higher costs to set up companies in some countries. Some countries have a high tax burden. If taxes are paid according to regulations, the enterprise will be unprofitable. Some countries have strict control over the export of foreign exchange, and Chinese enterprises will encounter foreign exchange control when they remit capital and profits back to their own countries. For example, Ethiopia still has strict control over foreign exchange because of its extreme shortage of foreign exchange. In addition, supply chain management risks in Africa may also lead to an increase in operating costs. Infrastructure in many African countries is relatively backward, and the materials and supporting facilities needed by enterprises are seriously inadequate. Enterprises investing in Africa need to pay high costs for later operation, thus greatly increasing the investment cost of the enterprises.\n\nIn addition to the above investment risks, African countries also have many factors to attract foreign investment. Ethiopia, for example, has a large number of young and well-educated labor force. According to the prediction of the United Nations, the population of Ethiopia will increase from about 100 million to 190 million by 2050, and become one of the fastest growing countries in the world. Meanwhile, Ethiopia has lower electricity bills than Kenya, Tanzania, Ghana and Zambia, etc.. The country is actively promoting industrialization and manufacturing, investing a lot of resources and capital in road, railway and dam construction, and has supportive policies on tariff which attracts many large enterprises.\n\nIn 2017, TRANSSION exports more than 120 million mobile phones to overseas markets, of which more than 90 million are sold in the African market, making it the largest mobile phone company in Africa and the largest mobile phone export manufacturer in China. TRANSSION has established a solid formal sales channel in Africa. It takes the fragmented agents at all levels as the channel distribution strategy and tightly binds the mobile phone agents in Africa.\nOn the other hand, TRANSSION phones also help local operators promote data services, expand user base, and improve the average revenue per user (ARPU), so as to link themselves with operators. In addition, the company has set up cellphone assembly plants in countries like Ethiopia, which can use low-cost African labor to lower prices and make them more attractive to local consumers.","materialZh":"经分析调研，传音认为非洲是巨大的、具有区域特征的市场；但非洲有 54 个国家，国情各异，市场机会与发展前景不同。\n许多非洲国家投资环境不完善，在一些国家设公司耗时更长、成本更高。有的税负很重，照章纳税就无利可图；有的严格管制外汇，中国企业把资本和利润汇回本国会遇到外汇管制，例如埃塞俄比亚因外汇极度短缺仍严格管控。此外供应链风险也会推高运营成本。许多非洲国家基础设施落后，企业所需物资与配套设施严重不足，后期运营成本高，大幅增加投资成本。\n除上述风险外，非洲也有吸引外资的因素：例如埃塞俄比亚拥有大量年轻且受过良好教育的劳动力，联合国预测其人口将从约 1 亿增至 2050 年的 1.9 亿，成为全球增长最快的国家之一；电价低于肯尼亚、坦桑尼亚、加纳、赞比亚等国；国家积极推进工业化与制造业，在公路、铁路、水坝上投入大量资源与资本，并有关税支持政策，吸引众多大企业。\n2017 年传音向海外出口手机超过 1.2 亿部，其中 9000 多万部销往非洲，成为非洲最大手机企业和中国最大手机出口制造商。传音在非洲建立了稳固的正规销售渠道，以分散的各级代理作为渠道策略，紧密绑定当地手机代理商。\n另一方面，传音手机帮助当地运营商推广数据业务、扩大用户群、提升每用户平均收入（ARPU），从而与运营商形成利益绑定。公司还在埃塞俄比亚等国设立手机组装厂，利用非洲低成本劳动力降低价格，提高对当地消费者的吸引力。"},{"id":"tiku_1282","subject":"第4章 国际市场进入策略","section":"案例分析 4","type":"multi","title":"","stem":"According to the information about Ethiopia, which of the following factors do you think may influence the strategic choice of TRANSSION to enter the country's market? (Choose more than one answer)","stemZh":"根据上面关于埃塞俄比亚的信息，哪些因素可能影响公司的战略选择？（多选）","options":[{"k":"A","t":"tariff barrier","zh":"关税壁垒"},{"k":"B","t":"foreign exchange control","zh":"外汇管制"},{"k":"C","t":"monetary policy","zh":"货币政策"},{"k":"D","t":"population dynamics","zh":"人口动态"},{"k":"E","t":"industrial development policy","zh":"产业发展政策"}],"answer":["B","D","E"],"bank":null,"raw":"","rawZh":"","explain":"埃塞俄比亚的案例涉及外汇管制、人口动态（年轻劳动力与人口增长）和产业发展政策（工业化、基建、关税支持）；关税壁垒和货币政策不是该段强调的因素。","material":"Through analysis and investigation, TRANSSION believes that the African market is a huge market with regional characteristics. However, there are as many as 54 African countries with diverse national conditions and different market opportunities and development prospects.\nThe investment environment in many African countries is not perfect, and it takes more time and higher costs to set up companies in some countries. Some countries have a high tax burden. If taxes are paid according to regulations, the enterprise will be unprofitable. Some countries have strict control over the export of foreign exchange, and Chinese enterprises will encounter foreign exchange control when they remit capital and profits back to their own countries. For example, Ethiopia still has strict control over foreign exchange because of its extreme shortage of foreign exchange. In addition, supply chain management risks in Africa may also lead to an increase in operating costs. Infrastructure in many African countries is relatively backward, and the materials and supporting facilities needed by enterprises are seriously inadequate. Enterprises investing in Africa need to pay high costs for later operation, thus greatly increasing the investment cost of the enterprises.\n\nIn addition to the above investment risks, African countries also have many factors to attract foreign investment. Ethiopia, for example, has a large number of young and well-educated labor force. According to the prediction of the United Nations, the population of Ethiopia will increase from about 100 million to 190 million by 2050, and become one of the fastest growing countries in the world. Meanwhile, Ethiopia has lower electricity bills than Kenya, Tanzania, Ghana and Zambia, etc.. The country is actively promoting industrialization and manufacturing, investing a lot of resources and capital in road, railway and dam construction, and has supportive policies on tariff which attracts many large enterprises.\n\nIn 2017, TRANSSION exports more than 120 million mobile phones to overseas markets, of which more than 90 million are sold in the African market, making it the largest mobile phone company in Africa and the largest mobile phone export manufacturer in China. TRANSSION has established a solid formal sales channel in Africa. It takes the fragmented agents at all levels as the channel distribution strategy and tightly binds the mobile phone agents in Africa.\nOn the other hand, TRANSSION phones also help local operators promote data services, expand user base, and improve the average revenue per user (ARPU), so as to link themselves with operators. In addition, the company has set up cellphone assembly plants in countries like Ethiopia, which can use low-cost African labor to lower prices and make them more attractive to local consumers.","materialZh":"经分析调研，传音认为非洲是巨大的、具有区域特征的市场；但非洲有 54 个国家，国情各异，市场机会与发展前景不同。\n许多非洲国家投资环境不完善，在一些国家设公司耗时更长、成本更高。有的税负很重，照章纳税就无利可图；有的严格管制外汇，中国企业把资本和利润汇回本国会遇到外汇管制，例如埃塞俄比亚因外汇极度短缺仍严格管控。此外供应链风险也会推高运营成本。许多非洲国家基础设施落后，企业所需物资与配套设施严重不足，后期运营成本高，大幅增加投资成本。\n除上述风险外，非洲也有吸引外资的因素：例如埃塞俄比亚拥有大量年轻且受过良好教育的劳动力，联合国预测其人口将从约 1 亿增至 2050 年的 1.9 亿，成为全球增长最快的国家之一；电价低于肯尼亚、坦桑尼亚、加纳、赞比亚等国；国家积极推进工业化与制造业，在公路、铁路、水坝上投入大量资源与资本，并有关税支持政策，吸引众多大企业。\n2017 年传音向海外出口手机超过 1.2 亿部，其中 9000 多万部销往非洲，成为非洲最大手机企业和中国最大手机出口制造商。传音在非洲建立了稳固的正规销售渠道，以分散的各级代理作为渠道策略，紧密绑定当地手机代理商。\n另一方面，传音手机帮助当地运营商推广数据业务、扩大用户群、提升每用户平均收入（ARPU），从而与运营商形成利益绑定。公司还在埃塞俄比亚等国设立手机组装厂，利用非洲低成本劳动力降低价格，提高对当地消费者的吸引力。"},{"id":"tiku_1298","subject":"第4章 国际市场进入策略","section":"案例分析 4","type":"multi","title":"","stem":"According to the above information, what do you think is the entry mode of TRANSSION in Africa? (Choose more than one answer)","stemZh":"根据材料，传音在非洲的进入方式是？（多选）","options":[{"k":"A","t":"establish agent system","zh":"建立代理体系"},{"k":"B","t":"export","zh":"出口"},{"k":"C","t":"cooperate with local telecom operators","zh":"与当地电信运营商合作"},{"k":"D","t":"direct investment","zh":"直接投资"},{"k":"E","t":"set up mobile phone retail stores","zh":"设立手机零售店"}],"answer":["A","B","C","D"],"bank":null,"raw":"","rawZh":"","explain":"传音在非洲建立代理体系、以出口方式进入、与当地运营商合作并在当地直接投资设组装厂；并未大量设立自营手机零售店。","material":"Through analysis and investigation, TRANSSION believes that the African market is a huge market with regional characteristics. However, there are as many as 54 African countries with diverse national conditions and different market opportunities and development prospects.\nThe investment environment in many African countries is not perfect, and it takes more time and higher costs to set up companies in some countries. Some countries have a high tax burden. If taxes are paid according to regulations, the enterprise will be unprofitable. Some countries have strict control over the export of foreign exchange, and Chinese enterprises will encounter foreign exchange control when they remit capital and profits back to their own countries. For example, Ethiopia still has strict control over foreign exchange because of its extreme shortage of foreign exchange. In addition, supply chain management risks in Africa may also lead to an increase in operating costs. Infrastructure in many African countries is relatively backward, and the materials and supporting facilities needed by enterprises are seriously inadequate. Enterprises investing in Africa need to pay high costs for later operation, thus greatly increasing the investment cost of the enterprises.\n\nIn addition to the above investment risks, African countries also have many factors to attract foreign investment. Ethiopia, for example, has a large number of young and well-educated labor force. According to the prediction of the United Nations, the population of Ethiopia will increase from about 100 million to 190 million by 2050, and become one of the fastest growing countries in the world. Meanwhile, Ethiopia has lower electricity bills than Kenya, Tanzania, Ghana and Zambia, etc.. The country is actively promoting industrialization and manufacturing, investing a lot of resources and capital in road, railway and dam construction, and has supportive policies on tariff which attracts many large enterprises.\n\nIn 2017, TRANSSION exports more than 120 million mobile phones to overseas markets, of which more than 90 million are sold in the African market, making it the largest mobile phone company in Africa and the largest mobile phone export manufacturer in China. TRANSSION has established a solid formal sales channel in Africa. It takes the fragmented agents at all levels as the channel distribution strategy and tightly binds the mobile phone agents in Africa.\nOn the other hand, TRANSSION phones also help local operators promote data services, expand user base, and improve the average revenue per user (ARPU), so as to link themselves with operators. In addition, the company has set up cellphone assembly plants in countries like Ethiopia, which can use low-cost African labor to lower prices and make them more attractive to local consumers.","materialZh":"经分析调研，传音认为非洲是巨大的、具有区域特征的市场；但非洲有 54 个国家，国情各异，市场机会与发展前景不同。\n许多非洲国家投资环境不完善，在一些国家设公司耗时更长、成本更高。有的税负很重，照章纳税就无利可图；有的严格管制外汇，中国企业把资本和利润汇回本国会遇到外汇管制，例如埃塞俄比亚因外汇极度短缺仍严格管控。此外供应链风险也会推高运营成本。许多非洲国家基础设施落后，企业所需物资与配套设施严重不足，后期运营成本高，大幅增加投资成本。\n除上述风险外，非洲也有吸引外资的因素：例如埃塞俄比亚拥有大量年轻且受过良好教育的劳动力，联合国预测其人口将从约 1 亿增至 2050 年的 1.9 亿，成为全球增长最快的国家之一；电价低于肯尼亚、坦桑尼亚、加纳、赞比亚等国；国家积极推进工业化与制造业，在公路、铁路、水坝上投入大量资源与资本，并有关税支持政策，吸引众多大企业。\n2017 年传音向海外出口手机超过 1.2 亿部，其中 9000 多万部销往非洲，成为非洲最大手机企业和中国最大手机出口制造商。传音在非洲建立了稳固的正规销售渠道，以分散的各级代理作为渠道策略，紧密绑定当地手机代理商。\n另一方面，传音手机帮助当地运营商推广数据业务、扩大用户群、提升每用户平均收入（ARPU），从而与运营商形成利益绑定。公司还在埃塞俄比亚等国设立手机组装厂，利用非洲低成本劳动力降低价格，提高对当地消费者的吸引力。"},{"id":"tiku_1314","subject":"第4章 国际市场进入策略","section":"案例分析 4","type":"essay","title":"","stem":"According to the content about investment risks in Africa in the materials, what do you think may be the reasons for TRANSSION to set up mobile phone assembly plants in Ethiopia and other countries?","stemZh":"根据材料关于非洲投资风险的内容，传音在非洲投资的原因可能是什么？","options":[],"answer":[],"bank":null,"raw":"","rawZh":"","explain":"原因包括：国内竞争激烈、资源有限；非洲人口多、渗透率低、竞争弱、潜力大；但税负、外汇管制、基础设施落后和供应链风险高，因此通过本地组装、与运营商合作来降低成本、规避壁垒、贴近市场。","material":"Through analysis and investigation, TRANSSION believes that the African market is a huge market with regional characteristics. However, there are as many as 54 African countries with diverse national conditions and different market opportunities and development prospects.\nThe investment environment in many African countries is not perfect, and it takes more time and higher costs to set up companies in some countries. Some countries have a high tax burden. If taxes are paid according to regulations, the enterprise will be unprofitable. Some countries have strict control over the export of foreign exchange, and Chinese enterprises will encounter foreign exchange control when they remit capital and profits back to their own countries. For example, Ethiopia still has strict control over foreign exchange because of its extreme shortage of foreign exchange. In addition, supply chain management risks in Africa may also lead to an increase in operating costs. Infrastructure in many African countries is relatively backward, and the materials and supporting facilities needed by enterprises are seriously inadequate. Enterprises investing in Africa need to pay high costs for later operation, thus greatly increasing the investment cost of the enterprises.\n\nIn addition to the above investment risks, African countries also have many factors to attract foreign investment. Ethiopia, for example, has a large number of young and well-educated labor force. According to the prediction of the United Nations, the population of Ethiopia will increase from about 100 million to 190 million by 2050, and become one of the fastest growing countries in the world. Meanwhile, Ethiopia has lower electricity bills than Kenya, Tanzania, Ghana and Zambia, etc.. The country is actively promoting industrialization and manufacturing, investing a lot of resources and capital in road, railway and dam construction, and has supportive policies on tariff which attracts many large enterprises.\n\nIn 2017, TRANSSION exports more than 120 million mobile phones to overseas markets, of which more than 90 million are sold in the African market, making it the largest mobile phone company in Africa and the largest mobile phone export manufacturer in China. TRANSSION has established a solid formal sales channel in Africa. It takes the fragmented agents at all levels as the channel distribution strategy and tightly binds the mobile phone agents in Africa.\nOn the other hand, TRANSSION phones also help local operators promote data services, expand user base, and improve the average revenue per user (ARPU), so as to link themselves with operators. In addition, the company has set up cellphone assembly plants in countries like Ethiopia, which can use low-cost African labor to lower prices and make them more attractive to local consumers.","materialZh":"经分析调研，传音认为非洲是巨大的、具有区域特征的市场；但非洲有 54 个国家，国情各异，市场机会与发展前景不同。\n许多非洲国家投资环境不完善，在一些国家设公司耗时更长、成本更高。有的税负很重，照章纳税就无利可图；有的严格管制外汇，中国企业把资本和利润汇回本国会遇到外汇管制，例如埃塞俄比亚因外汇极度短缺仍严格管控。此外供应链风险也会推高运营成本。许多非洲国家基础设施落后，企业所需物资与配套设施严重不足，后期运营成本高，大幅增加投资成本。\n除上述风险外，非洲也有吸引外资的因素：例如埃塞俄比亚拥有大量年轻且受过良好教育的劳动力，联合国预测其人口将从约 1 亿增至 2050 年的 1.9 亿，成为全球增长最快的国家之一；电价低于肯尼亚、坦桑尼亚、加纳、赞比亚等国；国家积极推进工业化与制造业，在公路、铁路、水坝上投入大量资源与资本，并有关税支持政策，吸引众多大企业。\n2017 年传音向海外出口手机超过 1.2 亿部，其中 9000 多万部销往非洲，成为非洲最大手机企业和中国最大手机出口制造商。传音在非洲建立了稳固的正规销售渠道，以分散的各级代理作为渠道策略，紧密绑定当地手机代理商。\n另一方面，传音手机帮助当地运营商推广数据业务、扩大用户群、提升每用户平均收入（ARPU），从而与运营商形成利益绑定。公司还在埃塞俄比亚等国设立手机组装厂，利用非洲低成本劳动力降低价格，提高对当地消费者的吸引力。"}];
+
+/* ============================================================
+   1. 工具
+   ============================================================ */
+function seg(str){
+  const out = []; const re = /\{([^}]+)\}/g; let last = 0, m;
+  while((m = re.exec(str))){
+    if(m.index > last) out.push({type:'text', text:str.slice(last, m.index)});
+    const parts = m[1].split('|');
+    out.push({type:'blank', answer:parts[0], alts:parts.slice(1)});
+    last = re.lastIndex;
+  }
+  if(last < str.length) out.push({type:'text', text:str.slice(last)});
+  return out;
+}
+function norm(s){
+  return String(s == null ? '' : s).toLowerCase()
+    .replace(/[.,!?;:"'“”‘’()\[\]]/g, '')
+    .replace(/\s+/g, ' ').trim();
+}
+const TYPE_NAME = {multi:'多选题', single:'单选题', tf:'判断题', fill:'填空题', match:'连线题', essay:'简答题'};
+
+/* 预处理填空题 */
+for(const q of QUESTIONS){
+  if(q.type === 'fill'){
+    q.segments = seg(q.raw);
+    let i = 0;
+    for(const s of q.segments) if(s.type === 'blank') s.idx = i++;
+    q.blanks = q.segments.filter(s => s.type === 'blank');
+  }
+}
+
+const SUBJECTS = [...new Set(QUESTIONS.map(q => q.subject))];
+const SECTIONS = {};
+for(const q of QUESTIONS){
+  (SECTIONS[q.subject] = SECTIONS[q.subject] || []).includes(q.section) || SECTIONS[q.subject].push(q.section);
+}
+
+/* ============================================================
+   2. 状态
+   ============================================================ */
+const WRONG_KEY = 'quiz_wrong_v2';
+
+/* 有些环境（沙箱 iframe / 禁用站点数据 / 部分 webview）访问 localStorage 会直接抛错，
+   这里做安全降级：失败就退回内存存储，绝不让整页脚本挂掉。 */
+const store = (() => {
+  let mem = {};
+  let ok = true;
+  try {
+    const probe = '__quiz_probe__';
+    window.localStorage.setItem(probe, '1');
+    window.localStorage.removeItem(probe);
+  } catch (e) { ok = false; }
+  return {
+    get(k) {
+      if (ok) { try { return window.localStorage.getItem(k); } catch (e) { ok = false; } }
+      return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null;
+    },
+    set(k, v) {
+      if (ok) { try { window.localStorage.setItem(k, v); return; } catch (e) { ok = false; } }
+      mem[k] = v;
+    }
+  };
+})();
+
+function loadWrong() {
+  try {
+    const raw = store.get(WRONG_KEY);
+    const arr = raw ? JSON.parse(raw) : [];
+    return new Set(Array.isArray(arr) ? arr : []);
+  } catch (e) { return new Set(); }
+}
+let wrongSet = loadWrong();
+
+/* ============================================================
+   进度持久化：localStorage 保存完整进度，cookie 保存轻量快照
+   ============================================================ */
+const PROGRESS_KEY = 'quiz_progress_v2';
+const COOKIE_KEY = 'quiz_progress';
+function saveProgress(){
+  try{
+    const d = {
+      subject: state.subject, section: state.section, idx: state.idx,
+      shuffled: state.shuffled, view: state.view,
+      answers: state.answers, checked: state.checked,
+      quizIds: state.quiz.map(q => q.id), ts: Date.now()
+    };
+    store.set(PROGRESS_KEY, JSON.stringify(d));
+  }catch(e){}
+  try{
+    const c = {subject:state.subject, section:state.section, idx:state.idx,
+               shuffled:state.shuffled, done:Object.keys(state.checked).length, ts:Date.now()};
+    document.cookie = COOKIE_KEY + '=' + encodeURIComponent(JSON.stringify(c)) +
+                      ';path=/;max-age=2592000;SameSite=Lax';
+  }catch(e){}
+}
+function loadProgress(){
+  try{
+    const raw = store.get(PROGRESS_KEY);
+    if(raw){
+      const d = JSON.parse(raw);
+      state.subject = d.subject || '全部';
+      state.section = d.section || '全部';
+      state.idx = Number.isInteger(d.idx) ? d.idx : 0;
+      state.shuffled = !!d.shuffled;
+      state.view = d.view || 'practice';
+      state.answers = d.answers || {};
+      state.checked = d.checked || {};
+      if(Array.isArray(d.quizIds) && d.quizIds.length){
+        const map = {}; QUESTIONS.forEach(q => { map[q.id] = q; });
+        const restored = d.quizIds.map(id => map[id]).filter(Boolean);
+        if(restored.length) state.quiz = restored;
+      }
+      return;
+    }
+  }catch(e){}
+  try{
+    const m = document.cookie.match(new RegExp('(?:^|; )' + COOKIE_KEY + '=([^;]*)'));
+    if(m){
+      const c = JSON.parse(decodeURIComponent(m[1]));
+      state.subject = c.subject || '全部';
+      state.section = c.section || '全部';
+      state.idx = Number.isInteger(c.idx) ? c.idx : 0;
+      state.shuffled = !!c.shuffled;
+    }
+  }catch(e){}
+}
+
+const state = {
+  subject: '全部',
+  section: '全部',
+  quiz: [],
+  idx: 0,
+  answers: {},   // qid -> array | object
+  checked: {},   // qid -> true（已提交本题）
+  shuffled: false,
+  view: 'practice'
+};
+
+/* 洗牌（Fisher-Yates），返回新数组 */
+function shuffledCopy(list){
+  const a = list.slice();
+  for(let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function applyOrder(list){ return state.shuffled ? shuffledCopy(list) : list.slice(); }
+
+const $ = id => document.getElementById(id);
+
+/* ============================================================
+   3. 过滤 / 组卷
+   ============================================================ */
+function buildQuiz(){
+  const list = QUESTIONS.filter(q =>
+    (state.subject === '全部' || q.subject === state.subject) &&
+    (state.section === '全部' || q.section === state.section));
+  state.quiz = applyOrder(list);
+  if(state.idx >= state.quiz.length) state.idx = Math.max(0, state.quiz.length - 1);
+}
+
+function applyFilters(){
+  state.idx = 0;
+  buildQuiz();
+  render();
+  scrollTop();
+}
+
+function fillSelects(){
+  const ss = $('subjectSel');
+  ss.innerHTML = '';
+  ['全部', ...SUBJECTS].forEach(s => {
+    const o = document.createElement('option'); o.value = s; o.textContent = s; ss.appendChild(o);
+  });
+  ss.value = state.subject;
+  fillSectionSelect();
+}
+
+function fillSectionSelect(){
+  const sec = $('sectionSel');
+  sec.innerHTML = '';
+  const add = (parent, label, value) => {
+    const o = document.createElement('option'); o.value = value; o.textContent = label; parent.appendChild(o);
+  };
+  add(sec, '全部', '全部');
+  if(state.subject === '全部'){
+    SUBJECTS.forEach(sub => {
+      const g = document.createElement('optgroup');
+      g.label = sub;
+      (SECTIONS[sub] || []).forEach(s => add(g, s, s));
+      sec.appendChild(g);
+    });
+  } else {
+    (SECTIONS[state.subject] || []).forEach(s => add(sec, s, s));
+  }
+  sec.value = state.section;
+}
+
+/* ============================================================
+   4. 判定
+   ============================================================ */
+function answered(q){
+  const a = state.answers[q.id];
+  if(q.type === 'fill') return Array.isArray(a) && a.some(x => norm(x) !== '');
+  if(q.type === 'essay') return Array.isArray(a) && norm(a[0]) !== '';
+  if(q.type === 'match') return a && Object.keys(a).length === q.left.length;
+  return Array.isArray(a) && a.length > 0;
+}
+function isLocked(q){ return !!state.checked[q.id]; }
+
+function blankOk(val, blank){
+  const v = norm(val);
+  if(!v) return false;
+  if(v === norm(blank.answer)) return true;
+  return (blank.alts || []).some(x => norm(x) === v);
+}
+
+function isCorrect(q, a){
+  if(q.type === 'essay') return true;
+  if(q.type === 'fill'){
+    if(!a) return false;
+    return q.blanks.every((b, i) => blankOk(a[i], b));
+  }
+  if(q.type === 'match'){
+    if(!a || Object.keys(a).length !== q.left.length) return false;
+    return q.left.every((_, i) => {
+      const want = q.right[q.answer[i]];
+      const got = q.right[a[i]];
+      return got != null && norm(got) === norm(want);
+    });
+  }
+  if(!a || a.length !== q.answer.length) return false;
+  return q.answer.every(x => a.includes(x));
+}
+
+function answerText(q){
+  if(q.type === 'essay') return '（开放题，参考要点见下方解析）';
+  if(q.type === 'fill') return q.blanks.map((b, i) => (i + 1) + '. ' + b.answer).join('　');
+  if(q.type === 'match') return q.left.map((l, i) => l + ' → ' + q.right[q.answer[i]]).join('；');
+  if(q.type === 'tf') return q.answer[0] === 'True' ? 'True（正确）' : 'False（错误）';
+  return q.options.filter(o => q.answer.includes(o.k))
+    .map(o => o.k + '. ' + o.t).join('　');
+}
+
+/* ============================================================
+   5. 渲染
+   ============================================================ */
+function render(){
+  renderNav();
+  renderCard();
+  const q = state.quiz[state.idx];
+  $('curNo').textContent = state.quiz.length ? state.idx + 1 : 0;
+  $('totalNo').textContent = state.quiz.length;
+  $('curSection').textContent = q ? (q.subject + ' · ' + q.section) : '';
+  $('btnPrev').disabled = state.idx <= 0;
+  $('btnNext').disabled = state.idx >= state.quiz.length - 1;
+  $('wrongBadge').textContent = wrongSet.size;
+  updateStats();
+  updateThisButtons();
+  saveProgress();
+}
+
+/* 当前题的"提交本题 / 重做本题"状态 */
+function updateThisButtons(){
+  const q = state.quiz[state.idx];
+  const locked = q ? isLocked(q) : false;
+  $('btnClearGroup').disabled = !state.quiz.some(x => state.checked[x.id] || state.answers[x.id]);
+  $('btnSubmitThis').classList.toggle('hidden', locked);
+  $('btnSubmitThis').disabled = !q;
+  $('btnRedo').classList.toggle('hidden', !q || !locked);
+}
+
+/* 本组已提交进度：已交 X / N · 对 Y · 错 Z */
+function updateStats(){
+  const pill = $('statsPill');
+  const done = state.quiz.filter(q => isLocked(q));
+  if(!done.length){ pill.classList.add('hidden'); return; }
+  const graded = done.filter(q => q.type !== 'essay');
+  let right = 0;
+  graded.forEach(q => { if(isCorrect(q, state.answers[q.id])) right++; });
+  pill.classList.remove('hidden');
+  pill.innerHTML = '已交 <em></em> · 对 <b class="oknum"></b> · 错 <b class="badnum"></b>';
+  const [em, b1, b2] = pill.querySelectorAll('em, b');
+  em.textContent = done.length + '/' + state.quiz.length;
+  b1.textContent = right;
+  b2.textContent = graded.length - right;
+}
+
+function renderNav(){
+  const strip = $('navStrip');
+  strip.innerHTML = '';
+  state.quiz.forEach((q, i) => {
+    const b = document.createElement('button');
+    b.className = 'nav-dot';
+    b.textContent = i + 1;
+    if(isLocked(q) && q.type === 'essay') b.classList.add('answered');
+    else if(isLocked(q)) b.classList.add(isCorrect(q, state.answers[q.id]) ? 'right' : 'wrong');
+    else if(answered(q)) b.classList.add('answered');
+    if(i === state.idx) b.classList.add('current');
+    b.onclick = () => { state.idx = i; render(); scrollTop(); };
+    strip.appendChild(b);
+  });
+  const cur = strip.querySelector('.current');
+  if(cur && cur.scrollIntoView) cur.scrollIntoView({block:'nearest', inline:'center'});
+}
+
+function renderCard(){
+  const card = $('card');
+  card.innerHTML = '';
+  const q = state.quiz[state.idx];
+  if(!q){
+    card.innerHTML = '<div class="empty"><div class="big">🎉</div><p>这个筛选下没有题目，换个科目或章节试试。</p></div>';
+    return;
+  }
+
+  const tags = document.createElement('div');
+  tags.className = 'tags';
+  tags.innerHTML = '<span class="tag subject"></span><span class="tag"></span><span class="tag type"></span>';
+  tags.children[0].textContent = q.subject;
+  tags.children[1].textContent = q.section;
+  tags.children[2].textContent = TYPE_NAME[q.type] || q.type;
+  card.appendChild(tags);
+
+  if(q.title){
+    const t = document.createElement('div');
+    t.className = 'q-title';
+    t.textContent = q.title;
+    card.appendChild(t);
+  }
+
+  const body = document.createElement('div');
+  body.className = 'q-body';
+
+  if(q.stem){
+    const stem = document.createElement('div');
+    stem.className = 'stem';
+    stem.textContent = q.stem;
+    body.appendChild(stem);
+    if(q.stemZh){
+      const zh = document.createElement('div');
+      zh.className = 'zh';
+      zh.textContent = q.stemZh;
+      body.appendChild(zh);
+    }
+  }
+
+  if(q.type === 'fill'){
+    if(q.bank && q.bank.length) body.appendChild(renderBank(q));
+    body.appendChild(renderFill(q));
+    if(q.rawZh){
+      const zh = document.createElement('div');
+      zh.className = 'zh';
+      zh.textContent = q.rawZh;
+      body.appendChild(zh);
+    }
+  } else if(q.type === 'match'){
+    body.appendChild(renderMatch(q));
+  } else if(q.type === 'essay'){
+    body.appendChild(renderEssay(q));
+  } else {
+    body.appendChild(renderOptions(q));
+  }
+
+  if(isLocked(q) && answered(q)) body.appendChild(renderExplain(q, isCorrect(q, state.answers[q.id])));
+  else if(isLocked(q)) body.appendChild(renderExplain(q, null));
+
+  if(q.material){
+    const layout = document.createElement('div');
+    layout.className = 'case-layout';
+    const left = document.createElement('div');
+    left.className = 'case-material';
+    const label = document.createElement('div');
+    label.className = 'case-label';
+    label.textContent = '案例材料';
+    left.appendChild(label);
+    const text = document.createElement('div');
+    text.className = 'case-text';
+    text.textContent = q.material;
+    left.appendChild(text);
+    if(q.materialZh){
+      const zh = document.createElement('div');
+      zh.className = 'zh';
+      zh.textContent = q.materialZh;
+      left.appendChild(zh);
+    }
+    const right = document.createElement('div');
+    right.className = 'case-question';
+    right.appendChild(body);
+    layout.appendChild(left);
+    layout.appendChild(right);
+    card.appendChild(layout);
+  } else {
+    card.appendChild(body);
+  }
+}
+
+function renderBank(q){
+  const box = document.createElement('div');
+  box.className = 'bank';
+  const label = document.createElement('span');
+  label.className = 'bank-label';
+  label.textContent = '词库';
+  box.appendChild(label);
+  q.bank.forEach(w => {
+    const c = document.createElement('span');
+    c.className = 'chip';
+    c.textContent = w;
+    c.onclick = () => {
+      if(isLocked(q)) return;
+      const inputs = [...$('card').querySelectorAll('input.blank:not([disabled])')];
+      const target = inputs.find(i => i === document.activeElement) || inputs.find(i => !i.value);
+      if(!target) return;
+      target.value = w;
+      target.dispatchEvent(new Event('input'));
+      target.focus();
+    };
+    box.appendChild(c);
+  });
+  return box;
+}
+
+function renderOptions(q){
+  const box = document.createElement('div');
+  box.className = 'options';
+  const sel = state.answers[q.id] || [];
+  const locked = isLocked(q);
+  const showRes = locked && answered(q);
+
+  q.options.forEach(opt => {
+    const label = document.createElement('label');
+    label.className = 'option';
+    if(sel.includes(opt.k)) label.classList.add('sel');
+    if(showRes){
+      label.classList.add('locked');
+      if(q.answer.includes(opt.k)) label.classList.add('correct');
+      else if(sel.includes(opt.k)) label.classList.add('wrong');
+    } else if(locked){
+      label.classList.add('locked');
+    }
+
+    const input = document.createElement('input');
+    input.type = q.type === 'multi' ? 'checkbox' : 'radio';
+    input.name = 'q_' + q.id;
+    input.value = opt.k;
+    input.checked = sel.includes(opt.k);
+    input.disabled = locked;
+
+    input.addEventListener('change', () => {
+      if(q.type === 'multi'){
+        const arr = state.answers[q.id] || (state.answers[q.id] = []);
+        if(input.checked){ if(!arr.includes(opt.k)) arr.push(opt.k); }
+        else { const i = arr.indexOf(opt.k); if(i > -1) arr.splice(i, 1); }
+      } else {
+        state.answers[q.id] = [opt.k];
+      }
+      render();
+    });
+
+    const key = document.createElement('div');
+    key.className = 'key';
+    key.textContent = q.type === 'tf' ? (opt.k === 'True' ? 'T' : 'F') : opt.k;
+
+    const txt = document.createElement('div');
+    txt.className = 'txt';
+    txt.textContent = opt.t;
+    if(opt.zh){
+      const zh = document.createElement('div');
+      zh.className = 'zh';
+      zh.textContent = opt.zh;
+      txt.appendChild(zh);
+    }
+
+    label.appendChild(input);
+    label.appendChild(key);
+    label.appendChild(txt);
+    box.appendChild(label);
+  });
+  return box;
+}
+
+function renderFill(q){
+  const body = document.createElement('div');
+  body.className = 'fill-body';
+  const vals = state.answers[q.id] || [];
+  const locked = isLocked(q);
+  const showRes = locked && answered(q);
+
+  q.segments.forEach(s => {
+    if(s.type === 'text'){
+      body.appendChild(document.createTextNode(s.text));
+      return;
+    }
+    const inp = document.createElement('input');
+    inp.type = 'text';
+    inp.className = 'blank';
+    inp.spellcheck = false;
+    inp.autocomplete = 'off';
+    inp.placeholder = '______';
+    inp.style.width = Math.min(26, Math.max(9, s.answer.length + 3)) + 'ch';
+    inp.value = vals[s.idx] || '';
+    inp.disabled = locked;
+    inp.addEventListener('input', e => {
+      const arr = state.answers[q.id] || (state.answers[q.id] = []);
+      arr[s.idx] = e.target.value;
+      const dot = $('navStrip').children[state.idx];
+      if(dot && !isLocked(q)) dot.classList.toggle('answered', answered(q));
+    });
+    body.appendChild(inp);
+
+    if(showRes){
+      const ok = blankOk(vals[s.idx], s);
+      inp.classList.add(ok ? 'ok' : 'bad');
+      if(!ok){
+        const tip = document.createElement('span');
+        tip.className = 'ans-tip';
+        tip.textContent = s.answer;
+        body.appendChild(tip);
+      }
+    }
+  });
+  return body;
+}
+
+/* ---------- 简答题 ---------- */
+function renderEssay(q){
+  const ta = document.createElement('textarea');
+  ta.className = 'essay-input';
+  ta.placeholder = '在这里写下你的答案（开放题，提交后对照参考要点自评）';
+  ta.spellcheck = false;
+  const vals = state.answers[q.id] || [];
+  ta.value = vals[0] || '';
+  ta.disabled = isLocked(q);
+  ta.addEventListener('input', e => {
+    const arr = state.answers[q.id] || (state.answers[q.id] = []);
+    arr[0] = e.target.value;
+    const dot = $('navStrip').children[state.idx];
+    if(dot && !isLocked(q)) dot.classList.toggle('answered', answered(q));
+  });
+  return ta;
+}
+
+/* ---------- 连线题 ---------- */
+function renderMatch(q){
+  const wrap = document.createElement('div');
+  wrap.className = 'match-wrap';
+  const pairs = state.answers[q.id] || {};
+  const locked = isLocked(q);
+  const showRes = locked && answered(q);
+
+  const leftCol = document.createElement('div');
+  leftCol.className = 'match-col';
+  const lh = document.createElement('h4'); lh.textContent = '左侧（点击后选右侧）'; leftCol.appendChild(lh);
+
+  const rightCol = document.createElement('div');
+  rightCol.className = 'match-col';
+  const rh = document.createElement('h4'); rh.textContent = '右侧'; rightCol.appendChild(rh);
+
+  const leftUsed = new Set(Object.keys(pairs).map(k => pairs[k]));
+
+  q.left.forEach((text, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'm-item';
+    if(i === state.matchPick) b.classList.add('picked');
+    if(pairs[i] != null) b.classList.add('paired');
+    if(showRes){
+      b.classList.add('locked');
+      if(norm(q.right[pairs[i]]) === norm(q.right[q.answer[i]])) b.classList.add('right-ok');
+      else b.classList.add('right-bad');
+    } else if(locked){
+      b.classList.add('locked');
+    }
+    const no = document.createElement('span'); no.className = 'no'; no.textContent = i + 1;
+    const tx = document.createElement('span'); tx.textContent = text;
+    const lzh = (q.leftZh || [])[i];
+    if(lzh && document.body.classList.contains('show-zh')){ const z = document.createElement('span'); z.className = 'zh'; z.textContent = lzh; tx.appendChild(z); }
+    b.appendChild(no); b.appendChild(tx);
+    if(pairs[i] != null){
+      const lnk = document.createElement('span'); lnk.className = 'lnk';
+      lnk.textContent = '→ ' + String.fromCharCode(65 + pairs[i]);
+      b.appendChild(lnk);
+    }
+    b.onclick = () => {
+      if(locked) return;
+      if(pairs[i] != null){ delete pairs[i]; state.answers[q.id] = pairs; state.matchPick = null; render(); return; }
+      state.matchPick = (state.matchPick === i) ? null : i;
+      render();
+    };
+    leftCol.appendChild(b);
+  });
+
+  q.right.forEach((text, j) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'm-item';
+    /* 允许「多对一」：多个左侧条目可以连到同一个右侧类别 */
+    const usedBy = q.left.map((_, i) => i).filter(i => pairs[i] === j);
+    if(usedBy.length) b.classList.add('paired');
+    if(showRes) b.classList.add('locked');
+    const no = document.createElement('span'); no.className = 'no'; no.textContent = String.fromCharCode(65 + j);
+    const tx = document.createElement('span'); tx.textContent = text;
+    const rzh = (q.rightZh || [])[j];
+    if(rzh && document.body.classList.contains('show-zh')){ const z = document.createElement('span'); z.className = 'zh'; z.textContent = rzh; tx.appendChild(z); }
+    b.appendChild(no); b.appendChild(tx);
+    if(usedBy.length > 1){
+      const cnt = document.createElement('span'); cnt.className = 'cnt';
+      cnt.textContent = usedBy.length + ' 项';
+      b.appendChild(cnt);
+    }
+    b.onclick = () => {
+      if(locked) return;
+      if(state.matchPick == null){ toast('先点左侧条目，再点右侧类别'); return; }
+      const li = state.matchPick;
+      pairs[li] = j;
+      state.answers[q.id] = pairs;
+      state.matchPick = null;
+      render();
+    };
+    rightCol.appendChild(b);
+  });
+
+  wrap.appendChild(leftCol);
+  wrap.appendChild(rightCol);
+  return wrap;
+}
+
+function renderExplain(q, ok){
+  const box = document.createElement('div');
+  box.className = 'explain ' + (ok === true ? 'ok' : ok === false ? 'no' : 'skip');
+  const res = document.createElement('div');
+  res.className = 'res';
+  res.textContent = q.type === 'essay' && ok === true ? '已提交 · 请对照参考要点自评'
+    : ok === true ? '✔ 回答正确' : ok === false ? '✘ 回答错误' : '未作答';
+  const ansline = document.createElement('div');
+  ansline.className = 'ansline';
+  ansline.innerHTML = (q.type === 'essay' ? '参考要点：<b></b>' : '正确答案：<b></b>');
+  ansline.querySelector('b').textContent = answerText(q);
+  const exptext = document.createElement('div');
+  exptext.className = 'exptext';
+  const strong = document.createElement('strong');
+  strong.textContent = '解析：';
+  exptext.appendChild(strong);
+  exptext.appendChild(document.createTextNode(q.explain || '（暂无解析）'));
+  box.appendChild(res);
+  box.appendChild(ansline);
+  box.appendChild(exptext);
+  return box;
+}
+
+/* ============================================================
+   6. 操作
+   ============================================================ */
+function toast(msg){
+  const t = $('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.classList.remove('show'), 1800);
+}
+
+/* 预览 iframe 里 confirm 可能被静默拦截（永远返回 false），那样按钮会"点了没反应" */
+function askConfirm(msg){
+  try {
+    if (window.self !== window.top) return true;
+    return window.confirm(msg);
+  } catch (e) { return true; }
+}
+
+function submitThis(){
+  const q = state.quiz[state.idx];
+  if(!q) return;
+  if(!answered(q)){ toast('先作答，再提交'); return; }
+  state.matchPick = null;
+  if(q.type === 'essay'){
+    state.checked[q.id] = true;
+    render();
+    toast('已提交，请对照参考要点自评');
+    return;
+  }
+  const ok = isCorrect(q, state.answers[q.id]);
+  if(ok){
+    if(wrongSet.delete(q.id)) saveWrong();
+  } else {
+    wrongSet.add(q.id); saveWrong();
+  }
+  state.checked[q.id] = true;
+  render();
+  toast(ok ? '回答正确' : '回答错误，已加入错题本');
+}
+
+function clearGroup(){
+  const touched = state.quiz.filter(x => state.checked[x.id] || state.answers[x.id]);
+  if(!touched.length){ toast('本组还没有作答记录'); return; }
+  if(!askConfirm('清空本组 ' + touched.length + ' 题的作答记录？题目会恢复成未作答，可以重新做。')) return;
+  for(const x of state.quiz){ delete state.answers[x.id]; delete state.checked[x.id]; }
+  state.matchPick = null;
+  render();
+  toast('已清空本组 ' + touched.length + ' 题的作答');
+}
+
+function redoThis(){
+  const q = state.quiz[state.idx];
+  if(!q) return;
+  delete state.checked[q.id];
+  delete state.answers[q.id];
+  state.matchPick = null;
+  render();
+}
+function saveWrong(){
+  store.set(WRONG_KEY, JSON.stringify([...wrongSet]));
+  $('wrongBadge').textContent = wrongSet.size;
+  const wt = $('wrongTotal');
+  if(wt) wt.textContent = wrongSet.size;
+}
+
+function renderWrong(){
+  const list = $('wrongList');
+  list.innerHTML = '';
+  const items = QUESTIONS.filter(q => wrongSet.has(q.id));
+  $('wrongTotal').textContent = items.length;
+  if(!items.length){
+    list.innerHTML = '<div class="empty"><div class="big">🌱</div><p>错题本还是空的，先去练几题吧。</p></div>';
+    return;
+  }
+  items.forEach((q, i) => {
+    const row = document.createElement('div');
+    row.className = 'wrong-item';
+    const idx = document.createElement('div'); idx.className = 'idx'; idx.textContent = i + 1;
+    const body = document.createElement('div'); body.className = 'body';
+    const meta = document.createElement('div'); meta.className = 'meta';
+    meta.textContent = q.subject + ' · ' + q.section + ' · ' + TYPE_NAME[q.type];
+    const text = document.createElement('div'); text.className = 'qtext';
+    const raw = (q.stem || q.raw || q.title || '').replace(/\{[^}]*\}/g, '____').replace(/\s+/g, ' ').trim();
+    text.textContent = raw.length > 110 ? raw.slice(0, 110) + '…' : raw;
+    const ans = document.createElement('div'); ans.className = 'qans';
+    ans.textContent = answerText(q);
+    body.appendChild(meta); body.appendChild(text); body.appendChild(ans);
+    const del = document.createElement('button'); del.className = 'del'; del.textContent = '×';
+    del.title = '移出错题本';
+    del.onclick = () => { wrongSet.delete(q.id); saveWrong(); renderWrong(); };
+    row.appendChild(idx); row.appendChild(body); row.appendChild(del);
+    list.appendChild(row);
+  });
+  saveProgress();
+}
+
+function scrollTop(){ window.scrollTo({top:0, behavior:'smooth'}); }
+
+/* ============================================================
+   7. 事件绑定
+   ============================================================ */
+$('btnPrev').onclick = () => { if(state.idx > 0){ state.idx--; state.matchPick = null; render(); scrollTop(); } };
+$('btnNext').onclick = () => { if(state.idx < state.quiz.length - 1){ state.idx++; state.matchPick = null; render(); scrollTop(); } };
+$('btnSubmitThis').onclick = submitThis;
+$('btnRedo').onclick = redoThis;
+$('btnClearGroup').onclick = clearGroup;
+
+$('subjectSel').onchange = e => {
+  state.subject = e.target.value;
+  state.section = '全部';
+  fillSectionSelect();
+  applyFilters();
+};
+$('sectionSel').onchange = e => { state.section = e.target.value; applyFilters(); };
+
+$('zhSwitch').onchange = e => {
+  document.body.classList.toggle('show-zh', e.target.checked);
+  render();   /* 连线题的中文只在开启翻译时渲染进 DOM */
+};
+
+$('navShuffle').onclick = () => {
+  state.shuffled = !state.shuffled;
+  $('navShuffle').classList.toggle('active', state.shuffled);
+  $('navShuffle').textContent = state.shuffled ? '乱序中' : '乱序';
+  state.idx = 0;
+  state.matchPick = null;
+  buildQuiz();
+  render();
+  scrollTop();
+  toast(state.shuffled ? '已打乱本组题目顺序' : '已恢复原始顺序');
+};
+
+$('navPractice').onclick = () => {
+  state.view = 'practice';
+  $('practiceView').classList.remove('hidden');
+  $('wrongView').classList.add('hidden');
+  $('navPractice').classList.add('active');
+  $('navWrong').classList.remove('active');
+  render();
+};
+$('navWrong').onclick = () => {
+  state.view = 'wrong';
+  $('wrongView').classList.remove('hidden');
+  $('practiceView').classList.add('hidden');
+  $('navWrong').classList.add('active');
+  $('navPractice').classList.remove('active');
+  renderWrong();
+};
+$('btnPracticeWrong').onclick = () => {
+  if(!wrongSet.size){ toast('错题本是空的'); return; }
+  state.quiz = applyOrder(QUESTIONS.filter(q => wrongSet.has(q.id)));
+  state.subject = '全部'; state.section = '全部';
+  $('subjectSel').value = '全部'; fillSectionSelect();
+  state.idx = 0;
+  $('navPractice').click();
+  render();
+  toast('已切换为错题练习（共 ' + state.quiz.length + ' 题）');
+};
+$('btnClearWrong').onclick = () => {
+  if(!wrongSet.size) return;
+  if(!askConfirm('确定清空错题本？')) return;
+  wrongSet.clear(); saveWrong(); renderWrong();
+};
+
+document.addEventListener('keydown', e => {
+  if(e.target && /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
+  if(e.key === 'ArrowLeft') $('btnPrev').click();
+  if(e.key === 'ArrowRight') $('btnNext').click();
+});
+
+/* ============================================================
+   8. 启动
+   ============================================================ */
+function showFatal(msg){
+  if(window.__showFatal) window.__showFatal(msg);
+}
+
+function boot(){
+  loadProgress();
+  state.matchPick = null;
+  fillSelects();
+  if(!state.quiz || !state.quiz.length) buildQuiz();
+  $('navPractice').classList.toggle('active', state.view !== 'wrong');
+  $('navWrong').classList.toggle('active', state.view === 'wrong');
+  $('practiceView').classList.toggle('hidden', state.view === 'wrong');
+  $('wrongView').classList.toggle('hidden', state.view !== 'wrong');
+  $('brandSub').textContent = '· ' + QUESTIONS.length + ' 题';
+  $('buildStamp').textContent = '单文件离线版 · ' + QUESTIONS.length + ' 题 · 进度自动保存';
+  saveWrong();
+  render();
+  if(state.view === 'wrong') renderWrong();
+  if(!state.quiz.length) toast('没有读到题目数据，请确认文件完整');
+}
+try { boot(); } catch (err) { showFatal(err && err.message ? err.message : String(err)); }
+</script>
+</body>
+</html>
